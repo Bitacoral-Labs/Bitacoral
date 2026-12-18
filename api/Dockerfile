@@ -16,6 +16,9 @@ FROM python:${PYTHON_VERSION}-slim-trixie AS runtime
 LABEL org.opencontainers.image.title="lanalog-api" \
       org.opencontainers.image.description="Lanalog API for personal financial monitoring" \
       org.opencontainers.image.source="https://github.com/DvLeu/lanalog"
+#? The AWS Lambda adapter is copied from a public ECR image to enable the application to run in AWS Lambda environments.
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:1.1.0 /lambda-adapter /opt/extensions/lambda-adapter
+
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
@@ -25,7 +28,9 @@ WORKDIR /app
 COPY --from=builder /app /app
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
+    PYTHONDONTWRITEBYTECODE=1 \
+    AWS_LWA_PORT=8000 \
+    AWS_LWA_READINESS_CHECK_PATH=/health
 USER appuser:appgroup
 EXPOSE 8000
 CMD ["fastapi", "run", "app/main.py", "--port", "8000"]
