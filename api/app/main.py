@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-app = FastAPI(title="Lanalog API", description="Lanalog API for personal financial monitoring", version="0.0.1")
+app = FastAPI(title="Lanalog API", description="Lanalog API for personal financial monitoring", version="0.1.0")
 
 @app.get("/health")
 def get_health_status() -> dict[str, str]:
