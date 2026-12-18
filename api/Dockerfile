@@ -1,0 +1,31 @@
+ARG PYTHON_VERSION=3.12
+
+#? Dependencies are installed in a separate builder stage to reduce the size of the final image.
+FROM python:${PYTHON_VERSION}-slim-trixie AS builder
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/uv
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=0
+WORKDIR /app
+COPY pyproject.toml uv.lock .python-version ./
+RUN uv sync --locked --no-dev --no-install-project
+COPY app ./app
+
+#? The runtime stage is based on the same Python version as the builder stage to ensure compatibility.
+FROM python:${PYTHON_VERSION}-slim-trixie AS runtime
+LABEL org.opencontainers.image.title="lanalog-api" \
+      org.opencontainers.image.description="Lanalog API for personal financial monitoring" \
+      org.opencontainers.image.source="https://github.com/DvLeu/lanalog"
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 appgroup \
+    && useradd --uid 10001 --gid appgroup --no-create-home --shell /usr/sbin/nologin appuser
+WORKDIR /app
+COPY --from=builder /app /app
+ENV PATH="/app/.venv/bin:$PATH" \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+USER appuser:appgroup
+EXPOSE 8000
+CMD ["fastapi", "run", "app/main.py", "--port", "8000"]
