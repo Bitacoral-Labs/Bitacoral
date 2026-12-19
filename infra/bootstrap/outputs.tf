@@ -11,3 +11,10 @@ output "github_plan_role_arn" {
   value       = aws_iam_role.github_plan.arn
 
 }
+
+#? This output provides the ARN of the IAM role that GitHub Actions assumes to deploy to AWS, allowing for secure and controlled access to AWS resources during deployment processes.
+output "github_deploy_role_arn" {
+  description = "Role that GitHub Actions assumes to deploy to AWS"
+  value       = aws_iam_role.github_deploy.arn
+
+}
