@@ -2,12 +2,8 @@ name: Infra plan
 
 on:
   pull_request:
-    paths:
-      - "infra/**"
-      - ".github/workflows/infra-plan.yml"
 
 permissions:
-  id-token: write
   contents: read
 
 concurrency:
@@ -15,8 +11,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  plan:
+  changes:
     runs-on: ubuntu-26.04-arm
+    permissions:
+      pull-requests: read
+    outputs:
+      infra: ${{ steps.filter.outputs.infra }}
+
+    steps:
+      - name: Detect infrastructure changes
+        id: filter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if gh pr diff "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --name-only \
+               | grep -qE '^(infra/|\.github/workflows/infra-plan\.yml$)'; then
+            echo "infra=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "infra=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  plan:
+    needs: changes
+    if: needs.changes.outputs.infra == 'true'
+    runs-on: ubuntu-26.04-arm
+    permissions:
+      id-token: write
+      contents: read
     defaults:
       run:
         working-directory: infra
