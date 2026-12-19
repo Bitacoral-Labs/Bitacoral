@@ -1,8 +1,8 @@
 #? This file defines the resources and configurations for setting up GitHub OIDC integration with AWS, allowing GitHub Actions to assume an IAM role for managing infrastructure.
 locals {
-  github_repository = "DvLeu/lanalog"
-  aws_region        = "us-east-2"
-  account_id        = data.aws_caller_identity.current.account_id
+  github_subject_prefix = "repo:DvLeu@108154987/lanalog@1502440787"
+  aws_region            = "us-east-2"
+  account_id            = data.aws_caller_identity.current.account_id
 }
 
 #? Create an IAM OpenID Connect (OIDC) provider for GitHub Actions, enabling secure authentication and authorization for GitHub workflows to interact with AWS resources.
@@ -30,7 +30,7 @@ data "aws_iam_policy_document" "github_plan_assume_role" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${local.github_repository}:pull_request"]
+      values   = ["${local.github_subject_prefix}:pull_request"]
     }
   }
 }
