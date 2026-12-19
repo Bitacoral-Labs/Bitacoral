@@ -4,3 +4,10 @@ output "tofu_state_bucket_name" {
   value       = aws_s3_bucket.tofu_state.bucket
 
 }
+
+#? This output provides the ARN of the S3 bucket used for storing Opentofu/Terraform state files, which can be useful for referencing the bucket in other modules or resources.
+output "github_plan_role_arn" {
+  description = "Role that GitHub Actions assumes to run tofu plan on every pr"
+  value       = aws_iam_role.github_plan.arn
+
+}
