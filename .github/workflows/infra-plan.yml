@@ -1,0 +1,55 @@
+name: Infra plan
+
+on:
+  pull_request:
+    paths:
+      - "infra/**"
+      - ".github/workflows/infra-plan.yml"
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: infra-plan-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-26.04-arm
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configure AWS credentials with OIDC
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: us-east-2
+
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.12
+
+      - name: Check formatting
+        run: tofu fmt -check -recursive
+
+      - name: Initialize
+        run: tofu init -input=false
+
+      - name: Validate
+        run: tofu validate
+
+      - name: Read the deployed API image tag
+        id: deployed_image
+        run: |
+          image_uri=$(aws lambda get-function --function-name lanalog-api --query 'Code.ImageUri' --output text)
+          echo "api_image_tag=${image_uri##*:}" >> "$GITHUB_OUTPUT"
+
+      - name: Plan
+        run: tofu plan -input=false -lock-timeout=60s -var="api_image_tag=${{ steps.deployed_image.outputs.api_image_tag }}"
