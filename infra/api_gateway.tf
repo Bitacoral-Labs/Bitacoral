@@ -27,8 +27,8 @@ resource "aws_apigatewayv2_stage" "default" {
   auto_deploy = true
 
   default_route_settings {
-    throttling_rate_limit  = 5 #? Specifies the maximum number of requests per second that the API Gateway can handle. In this case, it is set to 5 requests per second.
-    throttling_burst_limit = 10  #? Specifies the maximum number of requests that can be handled in a short period of time (burst) before throttling is applied. In this case, it is set to 10 requests.
+    throttling_rate_limit  = 5  #? Specifies the maximum number of requests per second that the API Gateway can handle. In this case, it is set to 5 requests per second.
+    throttling_burst_limit = 10 #? Specifies the maximum number of requests that can be handled in a short period of time (burst) before throttling is applied. In this case, it is set to 10 requests.
   }
 }
 

@@ -25,7 +25,7 @@ resource "aws_cloudwatch_log_group" "api_lambda" {
 #? The following resources define the IAM policy and role policy for the API Lambda function. The IAM policy allows the Lambda function to write logs to the CloudWatch log group, while the role policy attaches the IAM policy to the IAM role created above.
 data "aws_iam_policy_document" "api_lambda_policy" {
   statement {
-    actions = ["logs:CreateLogStream", "logs:PutLogEvents"]
+    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
     resources = ["${aws_cloudwatch_log_group.api_lambda.arn}:*"]
   }
 }
