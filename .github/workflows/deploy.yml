@@ -1,0 +1,107 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "api/**"
+      - "infra/**"
+      - "!infra/bootstrap/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ steps.smoke_test.outputs.health_url }}
+    env:
+      AWS_REGION: us-east-2
+      ECR_REPOSITORY_NAME: lanalog-api
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configure AWS credentials with OIDC
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Set up OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: 1.13.12
+
+      - name: Compute image tag and registry
+        id: image
+        run: |
+          account_id=$(aws sts get-caller-identity --query Account --output text)
+          registry="${account_id}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+          echo "registry=${registry}" >> "$GITHUB_OUTPUT"
+          echo "tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "uri=${registry}/${ECR_REPOSITORY_NAME}:${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether the image already exists
+        id: existing_image
+        run: |
+          if aws ecr describe-images --repository-name "$ECR_REPOSITORY_NAME" \
+               --image-ids imageTag="${{ steps.image.outputs.tag }}" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Log in to Amazon ECR
+        if: steps.existing_image.outputs.exists == 'false'
+        run: |
+          aws ecr get-login-password \
+            | docker login --username AWS --password-stdin "${{ steps.image.outputs.registry }}"
+
+      - name: Build and push the API image
+        if: steps.existing_image.outputs.exists == 'false'
+        working-directory: api
+        run: |
+          docker buildx build \
+            --platform linux/arm64 \
+            --provenance=false \
+            --sbom=false \
+            --tag "${{ steps.image.outputs.uri }}" \
+            --push \
+            .
+
+      - name: Initialize OpenTofu
+        working-directory: infra
+        run: tofu init -input=false
+
+      - name: Plan
+        working-directory: infra
+        run: >
+          tofu plan -input=false -lock-timeout=60s
+          -var="api_image_tag=${{ steps.image.outputs.tag }}"
+          -out=deploy.tfplan
+
+      - name: Apply
+        working-directory: infra
+        run: tofu apply -input=false -lock-timeout=60s deploy.tfplan
+
+      - name: Smoke test the health endpoint
+        id: smoke_test
+        working-directory: infra
+        run: |
+          health_url="$(tofu output -raw api_base_url)health"
+          echo "health_url=${health_url}" >> "$GITHUB_OUTPUT"
+          curl --fail --silent --show-error \
+            --retry 5 --retry-delay 3 --retry-all-errors \
+            --max-time 15 "$health_url"
