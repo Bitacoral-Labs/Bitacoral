@@ -4,6 +4,7 @@
 @theme {
   --font-sans: "Outfit Variable", system-ui, sans-serif;
 
+  --color-line: #cbcbcb;
   --color-canvas: #f2f2f2;
   --color-brand: #174d38;
 
