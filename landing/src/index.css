@@ -10,4 +10,9 @@
 
   --color-ink: #1a1a1a;
   --color-brand-subtle: #c7e7d7;
+
+  --color-brand-tint: #e0f4ea;
+  --color-ink-muted: #5c5c5c;
+  --color-warning: #fbe7c0;
+  --color-warning-strong: #6b4500;
 }
