@@ -1,4 +1,4 @@
-import SectionLabel, {type SectionBackground } from "./SectionLabel";
+import SectionLabel, { type SectionBackground } from "./SectionLabel";
 
 type SectionHeadingProps = {
   label: string;
@@ -6,10 +6,14 @@ type SectionHeadingProps = {
   background?: SectionBackground;
 };
 
-function SectionHeading({ label, title, background = "light", }: SectionHeadingProps) {
+function SectionHeading({
+  label,
+  title,
+  background = "light",
+}: SectionHeadingProps) {
   return (
-    <div>
-      <SectionLabel text={label} background={background}/>
+    <div className="rise-on-scroll">
+      <SectionLabel text={label} background={background} />
       <h2 className="mt-4 text-4xl font-bold tracking-tight text-balance md:text-6xl">
         {title}
       </h2>

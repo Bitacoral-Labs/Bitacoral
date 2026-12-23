@@ -22,7 +22,7 @@ function Hero({ content, waitlistFormContent, language }: HeroProps) {
         <Logo background="brand" />
         <LanguageSwitch currentLanguage={language} />
       </div>
-      <div className="mx-auto max-w-4xl py-16 text-center">
+      <div className="mx-auto max-w-4xl animate-rise py-16 text-center">
         <h1 className="text-5xl font-extrabold tracking-tight text-balance md:text-7xl">
           {content.titleStart}{" "}
           <span className="text-brand-subtle">{content.titleHighlight}</span>
@@ -32,7 +32,7 @@ function Hero({ content, waitlistFormContent, language }: HeroProps) {
         </p>
         <WaitlistForm content={waitlistFormContent} language={language} />
       </div>
-      <div className="mx-auto h-96 w-64 md:h-150 md:w-96">
+      <div className="mx-auto h-96 w-64 animate-rise [animation-delay:250ms] md:h-150 md:w-96">
         <PhoneScreen
           imageSrc={homeScreen}
           alt={content.screenAlt}

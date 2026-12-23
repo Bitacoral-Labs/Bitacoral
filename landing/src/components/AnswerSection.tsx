@@ -13,7 +13,7 @@ function AnswerSection({ content }: AnswerSectionProps) {
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-end md:gap-16">
         <div>
           <h2 className="font-bold tracking-tight">
-            <span className="block test-xl font-medium tracking-normal text-brand">
+            <span className="block text-xl font-medium tracking-normal text-brand">
               {content.intro}
             </span>{" "}
             <span className="mt-2 block text-6xl font-extrabold text-brand lg:text-8xl">
@@ -21,7 +21,7 @@ function AnswerSection({ content }: AnswerSectionProps) {
             </span>{" "}
             <span className="mt-3 block text-3xl">{content.payday}</span>
           </h2>
-          <div aria-hidden className="mt-10 flex gap-1">
+          <div aria-hidden className="fill-on-scroll mt-10 flex gap-1">
             {daysUntilPayday.map((day) => (
               <span
                 key={day}

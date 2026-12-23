@@ -21,7 +21,7 @@ function QuestionsSection({ content }: QuestionsSectionProps) {
               {item.question}
               <span
                 aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-canvas group-open:rotate-45 group-open:bg-brand-subtle"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-canvas transition duration-300 group-open:rotate-45 group-open:bg-brand-subtle"
               >
                 +
               </span>

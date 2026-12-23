@@ -53,7 +53,10 @@ export type PrivacyContent = {
   securityNote: string;
 };
 
-type ArchitectureStep = {
+export type ArchitectureStepId = "write" | "read" | "review" | "save";
+
+export type ArchitectureStep = {
+  id: ArchitectureStepId;
   title: string;
   description: string;
 };
@@ -70,6 +73,8 @@ export type ArchitectureContent = {
     database: { name: string };
   };
   steps: ArchitectureStep[];
+  pauseTourText: string;
+  playTourText: string;
 };
 
 export type TechnologyContent = {
@@ -232,24 +237,30 @@ export const landingContent: Record<Language, LandingContent> = {
       },
       steps: [
         {
+          id: "write",
           title: "Escribes",
           description: "«Tacos 250» sale de la app hacia la API.",
         },
         {
+          id: "read",
           title: "Bedrock la lee",
           description: "Devuelve monto, concepto y categoría.",
         },
         {
+          id: "review",
           title: "Lo revisas",
           description:
             "La app muestra «Se registrará así». Todavía no se guarda nada.",
         },
         {
+          id: "save",
           title: "Lo guardas",
           description:
             "Se guarda en el teléfono y se sincroniza con Aurora cuando hay conexión.",
         },
       ],
+      pauseTourText: "Pausar recorrido",
+      playTourText: "Reproducir recorrido",
     },
     technology: {
       label: "Tecnología",
@@ -349,21 +360,22 @@ export const landingContent: Record<Language, LandingContent> = {
         {
           id: "write",
           title: "Write",
-          description: "The way you would say it.",
+          description: "As you would say it.",
           screenAlt:
-            "Add expense with the sentence “Tacos 250 yesterday” while the app reads it.",
+            "Recording an expense with the phrase “Tacos 250 yesterday” while the app interprets it.",
         },
         {
           id: "review",
           title: "Check",
-          description: "See what the app understood and fix it if needed.",
+          description:
+            "Review what the app understood and correct it if needed.",
           screenAlt:
             "The app shows “It will be saved as”: $250.00, Tacos, Food, yesterday Dec 18, Personal project.",
         },
         {
           id: "save",
           title: "Save",
-          description: "Home is updated at once.",
+          description: "Home updates immediately.",
           screenAlt: "Home updated after saving.",
         },
       ],
@@ -426,24 +438,30 @@ export const landingContent: Record<Language, LandingContent> = {
       },
       steps: [
         {
+          id: "write",
           title: "You type",
           description: "“Tacos 250” goes from the app to the API.",
         },
         {
+          id: "read",
           title: "Bedrock reads it",
           description: "It returns amount, item and category.",
         },
         {
+          id: "review",
           title: "You check it",
           description:
             "The app shows “It will be saved as”. Nothing is saved yet.",
         },
         {
+          id: "save",
           title: "You save it",
           description:
             "It is saved on the phone and syncs to Aurora when there is a connection.",
         },
       ],
+      pauseTourText: "Pause tour",
+      playTourText: "Play tour",
     },
     technology: {
       label: "Technology",

@@ -21,7 +21,7 @@ function FlowSection({ content }: FlowSectionProps) {
       <SectionHeading label={content.label} title={content.title} />
       <ol className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
         {content.steps.map((step) => (
-          <li key={step.id}>
+          <li key={step.id} className="rise-on-scroll">
             <div className="mx-auto max-w-64">
               <PhoneScreen
                 imageSrc={screenByStep[step.id]}

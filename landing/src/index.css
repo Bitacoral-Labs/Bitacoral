@@ -4,17 +4,76 @@
 @theme {
   --font-sans: "Outfit Variable", system-ui, sans-serif;
 
-  --color-line: #cbcbcb;
   --color-canvas: #f2f2f2;
-  --color-brand: #174d38;
-
+  --color-line: #cbcbcb;
   --color-ink: #1a1a1a;
-  --color-brand-subtle: #c7e7d7;
-
-  --color-brand-tint: #e0f4ea;
   --color-ink-muted: #5c5c5c;
+
+  --color-brand: #174d38;
+  --color-brand-strong: #0e3325;
+  --color-brand-subtle: #c7e7d7;
+  --color-brand-tint: #e0f4ea;
+
   --color-warning: #fbe7c0;
   --color-warning-strong: #6b4500;
 
-  --color-brand-strong: #0e3325;
+  --animate-rise: rise 900ms ease-out backwards;
+  --animate-travel-forward: travel 1500ms ease-in-out;
+  --animate-travel-backward: travel 1500ms ease-in-out reverse;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes fill-from-left {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes travel {
+  from {
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .rise-on-scroll {
+    animation: rise linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+
+  .fill-on-scroll {
+    animation: fill-from-left linear backwards;
+    animation-timeline: view();
+    animation-range: entry 100% cover 45%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
