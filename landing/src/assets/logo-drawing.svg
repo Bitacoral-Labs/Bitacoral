@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <style>
+    .fold { animation: unfold 280ms ease-out 200ms backwards; }
+    .curve { stroke-dasharray: 1; animation: draw 330ms ease-in-out 240ms backwards; }
+    .bar { stroke-dasharray: 1; animation: draw 200ms ease-in-out 500ms backwards; }
+    @keyframes unfold { from { opacity: 0; transform: translate(-6px, 6px); } }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  </style>
+  <g transform="translate(48 48) rotate(-14) scale(0.86) translate(-48 -48)">
+    <path d="M31 14H61L73 26V76a6 6 0 0 1-6 6H31a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#FFFFFF"/>
+    <path class="fold" d="M61 14V22a4 4 0 0 0 4 4h8z" fill="#E3EDE8"/>
+    <g fill="none" stroke="#174D38" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="curve" pathLength="1" d="M57 38C57 34 53 32 49 32C44 32 41 35 41 39C41 43 45 45 49 46C54 47.5 57 50 57 55C57 60 53 63 48 63C43 63 40 61 40 57"/>
+      <line class="bar" pathLength="1" x1="48.5" y1="26" x2="48.5" y2="69"/>
+    </g>
+  </g>
+</svg>

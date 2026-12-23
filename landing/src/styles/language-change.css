@@ -1,0 +1,30 @@
+/* useLanguageChange sets data-text-phase: the text leaves with a blur,
+   React replaces it and the new one enters from below. */
+
+.language-thumb {
+  transition: translate 520ms cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+[data-text-phase="leaving"] .language-change-text {
+  animation: leave-with-blur 200ms ease-in forwards;
+}
+
+[data-text-phase="entering"] .language-change-text {
+  animation: enter-with-blur 560ms var(--ease-decelerate);
+}
+
+@keyframes leave-with-blur {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+    filter: blur(3px);
+  }
+}
+
+@keyframes enter-with-blur {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+}

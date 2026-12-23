@@ -1,0 +1,34 @@
+.draw-connection {
+  stroke-dasharray: 1;
+  animation: draw-connection 1000ms var(--ease-travel);
+}
+
+.travel-connection {
+  offset-rotate: 0deg;
+  opacity: 0;
+  animation: travel-connection 1800ms var(--ease-travel);
+}
+
+@keyframes draw-connection {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes travel-connection {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
