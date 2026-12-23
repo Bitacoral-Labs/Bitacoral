@@ -11,10 +11,6 @@
     --logo-scale: 3;
   }
 
-  .opening-hero {
-    pointer-events: none;
-  }
-
   .opening-icon {
     animation: move-logo-to-its-place 1150ms linear backwards;
   }

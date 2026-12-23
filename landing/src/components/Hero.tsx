@@ -1,31 +1,30 @@
+import type { ReactNode } from "react";
 import homeScreen from "../assets/screens/home.png";
 import type {
   HeroContent,
   Language,
-  NavigationContent,
   WaitlistFormContent,
 } from "../content/landingContent";
 import HeroFacts from "./HeroFacts";
-import MainNavigation from "./MainNavigation";
 import PhoneScreen from "./PhoneScreen";
 import WaitlistForm from "./WaitlistForm";
 
 type HeroProps = {
   content: HeroContent;
-  navigationContent: NavigationContent;
+  navigation: ReactNode;
   waitlistFormContent: WaitlistFormContent;
   language: Language;
 };
 
 function Hero({
   content,
-  navigationContent,
+  navigation,
   waitlistFormContent,
   language,
 }: HeroProps) {
   return (
-    <section className="opening-hero hero-background overflow-hidden rounded-4xl bg-brand px-6 pt-6 text-white">
-      <MainNavigation content={navigationContent} language={language} />
+    <section className="hero-background overflow-hidden rounded-4xl bg-brand px-6 pt-6 text-white">
+      {navigation}
       <div className="opening-copy language-change-text mx-auto max-w-203 py-14 text-center">
         <h1 className="text-5xl font-extrabold tracking-tight md:text-[5.25rem] md:leading-[1.02]">
           {content.titleStart}{" "}

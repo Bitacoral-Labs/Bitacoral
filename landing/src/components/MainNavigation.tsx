@@ -1,14 +1,14 @@
-import type { Language, NavigationContent } from "../content/landingContent";
+import type { ReactNode } from "react";
+import type { NavigationContent } from "../content/landingContent";
 import { sectionIds } from "../content/sectionIds";
-import LanguageSwitch from "./LanguageSwitch";
 import OpeningLogo from "./OpeningLogo";
 
 type MainNavigationProps = {
   content: NavigationContent;
-  language: Language;
+  languageSwitch: ReactNode;
 };
 
-function MainNavigation({ content, language }: MainNavigationProps) {
+function MainNavigation({ content, languageSwitch }: MainNavigationProps) {
   const sectionLinks = [
     { sectionId: sectionIds.howItWorks, text: content.howItWorksText },
     { sectionId: sectionIds.projects, text: content.projectsText },
@@ -22,7 +22,7 @@ function MainNavigation({ content, language }: MainNavigationProps) {
       className="flex items-center gap-4 lg:gap-14"
     >
       <OpeningLogo />
-      <ul className="opening-navigation hidden gap-7 lg:flex">
+      <ul className="opening-navigation language-change-text hidden gap-7 lg:flex">
         {sectionLinks.map(({ sectionId, text }) => (
           <li key={sectionId}>
             <a
@@ -35,12 +35,12 @@ function MainNavigation({ content, language }: MainNavigationProps) {
         ))}
       </ul>
       <div className="opening-navigation ml-auto flex items-center gap-3">
-        <LanguageSwitch currentLanguage={language} />
+        {languageSwitch}
         <a
           href={`#${sectionIds.waitlist}`}
-          className="hidden h-12 items-center rounded-full bg-brand-subtle px-5.5 font-semibold text-brand transition active:scale-97 md:flex"
+          className="hidden h-12 min-w-40 items-center justify-center rounded-full bg-brand-subtle px-5.5 font-semibold text-brand transition active:scale-97 md:flex"
         >
-          {content.waitlistText}
+          <span className="language-change-text">{content.waitlistText}</span>
         </a>
       </div>
     </nav>

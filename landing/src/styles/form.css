@@ -1,0 +1,6 @@
+/* Chrome paints saved emails with its own blue background and ignores
+   background-color, so an inner shadow covers it with white. */
+.plain-autofill:autofill {
+  box-shadow: inset 0 0 0 100px white;
+  -webkit-text-fill-color: var(--color-ink);
+}

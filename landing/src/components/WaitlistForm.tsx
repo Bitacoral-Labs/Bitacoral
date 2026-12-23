@@ -46,7 +46,7 @@ function WaitlistForm({ content, language }: WaitlistFormProps) {
             placeholder={content.emailPlaceholder}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="min-w-0 flex-1 px-5 py-3.5 text-ink outline-none placeholder:text-ink-muted"
+            className="plain-autofill min-w-0 flex-1 rounded-full px-5 py-3.5 text-ink outline-none placeholder:text-ink-muted"
           />
           <button
             type="submit"

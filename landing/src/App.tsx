@@ -3,31 +3,49 @@ import ArchitectureSection from "./components/ArchitectureSection";
 import FlowSection from "./components/FlowSection";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
+import LanguageSwitch from "./components/LanguageSwitch";
+import MainNavigation from "./components/MainNavigation";
 import PrivacySection from "./components/PrivacySection";
 import ProjectsSection from "./components/ProjectsSection";
 import QuestionsSection from "./components/QuestionsSection";
 import TechnologySection from "./components/TechnologySection";
 import WaitlistSection from "./components/WaitlistSection";
 import { landingContent, type Language } from "./content/landingContent";
+import { useLanguageChange } from "./hooks/useLanguageChange";
 import { useRevealOnScroll } from "./hooks/useRevealOnScroll";
 
 type AppProps = {
-  language: Language;
+  initialLanguage: Language;
 };
 
-function App({ language }: AppProps) {
-  const content = landingContent[language];
+function App({ initialLanguage }: AppProps) {
+  const { selectedLanguage, textLanguage, textPhase, selectLanguage } =
+    useLanguageChange(initialLanguage);
+  const content = landingContent[textLanguage];
 
   useRevealOnScroll();
 
   return (
-    <div className="min-h-screen bg-canvas p-4 text-ink">
+    <div
+      data-text-phase={textPhase}
+      className="min-h-screen bg-canvas p-4 text-ink"
+    >
       <main>
         <Hero
           content={content.hero}
-          navigationContent={content.navigation}
+          navigation={
+            <MainNavigation
+              content={content.navigation}
+              languageSwitch={
+                <LanguageSwitch
+                  selectedLanguage={selectedLanguage}
+                  onSelect={selectLanguage}
+                />
+              }
+            />
+          }
           waitlistFormContent={content.waitlist.form}
-          language={language}
+          language={textLanguage}
         />
         <AnswerSection content={content.answer} />
         <FlowSection
@@ -42,7 +60,7 @@ function App({ language }: AppProps) {
         />
         <TechnologySection content={content.technology} />
         <QuestionsSection content={content.questions} />
-        <WaitlistSection content={content.waitlist} language={language} />
+        <WaitlistSection content={content.waitlist} language={textLanguage} />
       </main>
       <Footer content={content.footer} />
     </div>

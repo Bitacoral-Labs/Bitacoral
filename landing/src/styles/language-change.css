@@ -1,41 +1,16 @@
-/* Only the hero text changes: it leaves with a blur and the new one enters. */
+/* useLanguageChange sets data-text-phase: the text leaves with a blur,
+   React replaces it and the new one enters from below. */
 
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-
-.language-change-text {
-  view-transition-name: hero-text;
-}
-
-/* Same name in both pages: the browser slides it from ES to EN. */
 .language-thumb {
-  view-transition-name: language-thumb;
+  transition: translate 520ms cubic-bezier(0.3, 1.25, 0.4, 1);
 }
 
-::view-transition-group(language-thumb) {
-  animation-duration: 520ms;
-  animation-timing-function: cubic-bezier(0.3, 1.25, 0.4, 1);
+[data-text-phase="leaving"] .language-change-text {
+  animation: leave-with-blur 200ms ease-in forwards;
 }
 
-/* The letters stay above the white circle while it slides. */
-::view-transition-group(language-es),
-::view-transition-group(language-en) {
-  z-index: 1;
-}
-
-::view-transition-group(hero-text) {
-  animation: none;
-}
-
-::view-transition-old(hero-text) {
-  animation: leave-with-blur 200ms ease-in both;
-}
-
-::view-transition-new(hero-text) {
-  animation: enter-with-blur 560ms var(--ease-decelerate) 200ms both;
+[data-text-phase="entering"] .language-change-text {
+  animation: enter-with-blur 560ms var(--ease-decelerate);
 }
 
 @keyframes leave-with-blur {

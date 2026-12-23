@@ -88,7 +88,6 @@ export type ArchitectureContent = {
   label: string;
   title: string;
   description: string;
-  draftNotice: string;
   nodes: Record<ArchitectureNodeId, { name: string; note?: string }>;
   steps: ArchitectureStep[];
 };
@@ -253,7 +252,6 @@ export const landingContent: Record<Language, LandingContent> = {
       title: "Qué pasa cuando registras un gasto",
       description:
         "La IA solo lee tu frase. Tú revisas el resultado. Al confirmar, el gasto se guarda primero en el teléfono y se sincroniza con la nube cuando hay conexión.",
-      draftNotice: "Arquitectura en diseño: puede cambiar",
       nodes: {
         mobileApp: {
           name: "App móvil",
@@ -469,7 +467,6 @@ export const landingContent: Record<Language, LandingContent> = {
       title: "What happens when you record an expense",
       description:
         "The AI only reads your sentence. You check the result. When you confirm, the expense is saved on the phone first and syncs to the cloud when there is a connection.",
-      draftNotice: "Architecture in progress: it may change",
       nodes: {
         mobileApp: {
           name: "Mobile app",

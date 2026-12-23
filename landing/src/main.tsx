@@ -11,7 +11,7 @@ const rootElement = document.getElementById("root")!;
 
 const page = (
   <StrictMode>
-    <App language={pageLanguage} />
+    <App initialLanguage={pageLanguage} />
   </StrictMode>
 );
 

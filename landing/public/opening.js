@@ -2,7 +2,7 @@
 (function playOpeningOncePerVisit() {
   const page = document.documentElement;
   const storageKey = "hasSeenOpening";
-  const skipEvents = ["click", "keydown", "wheel", "touchmove"];
+  const skipEvents = ["pointerdown", "keydown", "wheel", "touchmove"];
 
   try {
     if (sessionStorage.getItem(storageKey)) return;

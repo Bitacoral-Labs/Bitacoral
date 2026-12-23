@@ -1,4 +1,3 @@
-import pencilIcon from "../assets/icons/pencil.svg";
 import type {
   ArchitectureContent,
   TourToggleContent,
@@ -36,10 +35,6 @@ function ArchitectureSection({
           />
           <div className="rise-on-scroll delay-180">
             <p className="text-lg text-white/85">{content.description}</p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-warning px-3 py-1.5 text-sm font-semibold text-warning-strong">
-              <img src={pencilIcon} alt="" className="size-4" />
-              {content.draftNotice}
-            </p>
           </div>
         </div>
 

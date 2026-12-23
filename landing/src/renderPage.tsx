@@ -6,7 +6,7 @@ import type { Language } from "./content/landingContent";
 export function renderPage(language: Language): string {
   return renderToString(
     <StrictMode>
-      <App language={language} />
+      <App initialLanguage={language} />
     </StrictMode>,
   );
 }
