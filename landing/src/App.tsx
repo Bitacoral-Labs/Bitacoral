@@ -5,7 +5,9 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import PrivacySection from "./components/PrivacySection";
 import ProjectsSection from "./components/ProjectsSection";
+import QuestionsSection from "./components/QuestionsSection";
 import TechnologySection from "./components/TechnologySection";
+import WaitlistSection from "./components/WaitlistSection";
 import { landingContent, type Language } from "./content/landingContent";
 
 type AppProps = {
@@ -18,13 +20,19 @@ function App({ language }: AppProps) {
   return (
     <div className="min-h-screen bg-canvas p-4 text-ink">
       <main>
-        <Hero content={content.hero} language={language} />
+        <Hero
+          content={content.hero}
+          waitlistFormContent={content.waitlist.form}
+          language={language}
+        />
         <AnswerSection content={content.answer} />
         <FlowSection content={content.flow} />
         <ProjectsSection content={content.projects} />
         <PrivacySection content={content.privacy} />
         <ArchitectureSection content={content.architecture} />
         <TechnologySection content={content.technology} />
+        <QuestionsSection content={content.questions} />
+        <WaitlistSection content={content.waitlist} language={language} />
       </main>
       <Footer content={content.footer} />
     </div>

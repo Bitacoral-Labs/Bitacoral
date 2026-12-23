@@ -87,6 +87,33 @@ export type FooterContent = {
   copyright: string;
 };
 
+type Question = {
+  question: string;
+  answer: string;
+};
+
+export type QuestionsContent = {
+  label: string;
+  title: string;
+  items: Question[];
+};
+
+export type WaitlistStatus = "idle" | "sending" | "succeeded" | "failed";
+
+export type WaitlistFormContent = {
+  emailLabel: string;
+  emailPlaceholder: string;
+  submitText: string;
+  statusMessages: Record<WaitlistStatus, string>;
+  privacyNote: string;
+};
+
+export type WaitlistContent = {
+  title: string;
+  description: string;
+  form: WaitlistFormContent;
+};
+
 type LandingContent = {
   hero: HeroContent;
   answer: AnswerContent;
@@ -95,6 +122,8 @@ type LandingContent = {
   privacy: PrivacyContent;
   architecture: ArchitectureContent;
   technology: TechnologyContent;
+  questions: QuestionsContent;
+  waitlist: WaitlistContent;
   footer: FooterContent;
 };
 
@@ -239,6 +268,54 @@ export const landingContent: Record<Language, LandingContent> = {
         "Puedes usar, estudiar, modificar y compartir el código. Toda versión modificada que se distribuya debe publicarse también con GPLv3 y con su código fuente.",
       licenseLinkText: "Leer la licencia",
       repositoryLinkText: "Ver código en GitHub",
+    },
+    questions: {
+      label: "Preguntas",
+      title: "Preguntas frecuentes",
+      items: [
+        {
+          question: "¿Cuándo sale?",
+          answer:
+            "Estamos terminando la primera versión. Deja tu correo y te avisamos el día que esté en las tiendas.",
+        },
+        {
+          question: "¿Necesito internet?",
+          answer:
+            "Para escribir el gasto en una frase, sí. Sin conexión lo registras a mano y se sincroniza después.",
+        },
+        {
+          question: "¿Se conecta a mi banco?",
+          answer:
+            "No. Tú registras tus gastos y la app no pide datos bancarios.",
+        },
+        {
+          question: "¿Es de código abierto?",
+          answer:
+            "Sí, con licencia GPLv3. Todo el código es público en GitHub: cualquiera puede revisar cómo funciona y cómo se manejan tus datos.",
+        },
+        {
+          question: "¿Qué pasa con mis datos?",
+          answer:
+            "Se guardan cifrados en tu cuenta y solo se usan para que la app funcione. Puedes borrar tu cuenta y tus datos desde la app.",
+        },
+      ],
+    },
+    waitlist: {
+      title: "Sé de los primeros en usarla.",
+      description:
+        "Deja tu correo y te avisamos cuando Bitacoral esté en App Store y Google Play.",
+      form: {
+        emailLabel: "Correo electrónico",
+        emailPlaceholder: "tu@correo.com",
+        submitText: "Avísame cuando salga",
+        statusMessages: {
+          idle: "",
+          sending: "Enviando…",
+          succeeded: "Listo. Te escribimos cuando salga.",
+          failed: "No pudimos guardar tu correo. Inténtalo de nuevo.",
+        },
+        privacyNote: "Solo usamos tu correo para avisarte del lanzamiento.",
+      },
     },
     footer: {
       technologyLinkText: "Tecnología",
@@ -385,6 +462,54 @@ export const landingContent: Record<Language, LandingContent> = {
         "You can use, study, change and share the code. Any modified version you distribute must also be released under GPLv3, with its source code.",
       licenseLinkText: "Read the license",
       repositoryLinkText: "View code on GitHub",
+    },
+    questions: {
+      label: "FAQ",
+      title: "Frequently asked questions",
+      items: [
+        {
+          question: "When does it launch?",
+          answer:
+            "We are finishing the first version. Leave your email and we will let you know the day it reaches the stores.",
+        },
+        {
+          question: "Do I need internet?",
+          answer:
+            "To type the expense as a sentence, yes. Offline you record it by hand and it syncs later.",
+        },
+        {
+          question: "Does it connect to my bank?",
+          answer:
+            "No. You record your expenses and the app never asks for bank details.",
+        },
+        {
+          question: "Is it open source?",
+          answer:
+            "Yes, under the GPLv3 license. All the code is public on GitHub: anyone can review how it works and how your data is handled.",
+        },
+        {
+          question: "What happens to my data?",
+          answer:
+            "It is stored encrypted in your account and only used to make the app work. You can delete your account and your data from the app.",
+        },
+      ],
+    },
+    waitlist: {
+      title: "Be among the first to use it.",
+      description:
+        "Leave your email and we will let you know when Bitacoral is on the App Store and Google Play.",
+      form: {
+        emailLabel: "Email",
+        emailPlaceholder: "you@email.com",
+        submitText: "Notify me",
+        statusMessages: {
+          idle: "",
+          sending: "Sending…",
+          succeeded: "Done. We will email you at launch.",
+          failed: "We could not save your email. Please try again.",
+        },
+        privacyNote: "We only use your email to tell you about the launch.",
+      },
     },
     footer: {
       technologyLinkText: "Technology",

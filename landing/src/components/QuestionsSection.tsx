@@ -1,0 +1,37 @@
+import type { QuestionsContent } from "../content/landingContent";
+import SectionHeading from "./SectionHeading";
+
+type QuestionsSectionProps = {
+  content: QuestionsContent;
+};
+
+function QuestionsSection({ content }: QuestionsSectionProps) {
+  return (
+    <section className="mx-auto max-w-3xl px-5 pb-20 md:pb-28">
+      <div className="text-center">
+        <SectionHeading label={content.label} title={content.title} />
+      </div>
+      <div className="mt-12 grid gap-3">
+        {content.items.map((item) => (
+          <details
+            key={item.question}
+            className="group rounded-3xl border border-line bg-white"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <span
+                aria-hidden="true"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full bg-canvas group-open:rotate-45 group-open:bg-brand-subtle"
+              >
+                +
+              </span>
+            </summary>
+            <p className="px-6 pb-6 text-lg text-ink-muted">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default QuestionsSection;
