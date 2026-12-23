@@ -1,13 +1,22 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import App from "./App";
 import type { Language } from "./content/landingContent";
 import "./index.css";
 
-const pageLanguage: Language = document.documentElement.lang === "en" ? "en" : "es";
+const pageLanguage: Language =
+  document.documentElement.lang === "en" ? "en" : "es";
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root")!;
+
+const page = (
   <StrictMode>
     <App language={pageLanguage} />
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, page);
+} else {
+  createRoot(rootElement).render(page);
+}

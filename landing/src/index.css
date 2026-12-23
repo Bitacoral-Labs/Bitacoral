@@ -68,7 +68,11 @@
     animation-range: entry 100% cover 45%;
   }
 }
-
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

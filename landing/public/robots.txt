@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bitacoral.dvleu.dev/sitemap.xml
