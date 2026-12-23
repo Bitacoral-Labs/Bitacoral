@@ -1,0 +1,30 @@
+.grid-background {
+  --grid-line: rgb(255 255 255 / 0.05) 1px, transparent 1px;
+
+  background-image:
+    linear-gradient(to right, var(--grid-line)),
+    linear-gradient(to bottom, var(--grid-line));
+  background-size: 64px 64px;
+}
+
+.hero-background {
+  --vertical-lines: linear-gradient(
+    to right,
+    rgb(255 255 255 / 0.06) 1px,
+    transparent 1px
+  );
+  --light-behind-phone: radial-gradient(
+    closest-side,
+    rgb(199 231 215 / 0.3),
+    transparent
+  );
+
+  background-image: var(--vertical-lines), var(--light-behind-phone);
+  background-position:
+    center,
+    center bottom -300px;
+  background-repeat: repeat-x, no-repeat;
+  background-size:
+    96px 100%,
+    1000px 700px;
+}

@@ -1,19 +1,32 @@
-import type { ArchitectureContent } from "../content/landingContent";
+import pencilIcon from "../assets/icons/pencil.svg";
+import type {
+  ArchitectureContent,
+  TourToggleContent,
+} from "../content/landingContent";
+import { sectionIds } from "../content/sectionIds";
 import { useStepTour } from "../hooks/useStepTour";
 import ArchitectureDiagram from "./ArchitectureDiagram";
 import ArchitectureSteps from "./ArchitectureSteps";
 import SectionHeading from "./SectionHeading";
+import TourToggle from "./TourToggle";
 
 type ArchitectureSectionProps = {
   content: ArchitectureContent;
+  tourToggleContent: TourToggleContent;
 };
 
-function ArchitectureSection({ content }: ArchitectureSectionProps) {
+function ArchitectureSection({
+  content,
+  tourToggleContent,
+}: ArchitectureSectionProps) {
   const { tourRef, activeStepIndex, isPlaying, selectStep, togglePlaying } =
     useStepTour(content.steps.length);
 
   return (
-    <section className="rounded-4xl bg-brand-strong px-5 py-20 text-white md:py-28">
+    <section
+      id={sectionIds.underTheHood}
+      className="grid-background rounded-4xl bg-brand-strong px-5 py-20 text-white md:py-28"
+    >
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
           <SectionHeading
@@ -21,18 +34,19 @@ function ArchitectureSection({ content }: ArchitectureSectionProps) {
             title={content.title}
             background="brand"
           />
-          <div>
+          <div className="rise-on-scroll delay-180">
             <p className="text-lg text-white/85">{content.description}</p>
-            <p className="mt-4 inline-block rounded-full bg-warning px-3 py-1.5 text-sm font-semibold text-warning-strong">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-warning px-3 py-1.5 text-sm font-semibold text-warning-strong">
+              <img src={pencilIcon} alt="" className="size-4" />
               {content.draftNotice}
             </p>
           </div>
         </div>
 
-        <div ref={tourRef} className="mt-16">
+        <div ref={tourRef} className="rise-on-scroll mt-16 delay-180 lg:mt-24">
           <ArchitectureDiagram
             nodes={content.nodes}
-            activeStepId={content.steps[activeStepIndex].id}
+            activeStep={content.steps[activeStepIndex]}
             isPlaying={isPlaying}
           />
           <ArchitectureSteps
@@ -40,13 +54,11 @@ function ArchitectureSection({ content }: ArchitectureSectionProps) {
             activeStepIndex={activeStepIndex}
             onSelectStep={selectStep}
           />
-          <button
-            type="button"
-            onClick={togglePlaying}
-            className="mt-6 cursor-pointer rounded-full border border-white/40 px-5 py-3 font-medium"
-          >
-            {isPlaying ? content.pauseTourText : content.playTourText}
-          </button>
+          <TourToggle
+            content={tourToggleContent}
+            isPlaying={isPlaying}
+            onToggle={togglePlaying}
+          />
         </div>
       </div>
     </section>

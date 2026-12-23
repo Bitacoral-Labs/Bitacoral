@@ -1,0 +1,26 @@
+/* useRevealOnScroll adds data-waiting to what is still below the screen.
+   Without JavaScript nothing waits, so everything stays visible. */
+
+@layer components {
+  .rise-on-scroll {
+    transition:
+      opacity 900ms var(--ease-decelerate),
+      translate 1100ms var(--ease-decelerate);
+  }
+
+  .grow-on-scroll > * {
+    transform-origin: left;
+    transition: scale 900ms var(--ease-decelerate);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rise-on-scroll[data-waiting] {
+      opacity: 0;
+      translate: 0 24px;
+    }
+
+    .grow-on-scroll[data-waiting] > * {
+      scale: 0 1;
+    }
+  }
+}

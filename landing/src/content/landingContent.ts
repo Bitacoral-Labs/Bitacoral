@@ -1,11 +1,26 @@
 import type { TechnologyGroupId } from "./technologyGroups";
 export type Language = "es" | "en";
 
+export type NavigationContent = {
+  label: string;
+  howItWorksText: string;
+  projectsText: string;
+  underTheHoodText: string;
+  questionsText: string;
+  waitlistText: string;
+};
+
+export type HeroFact = {
+  value: string;
+  description: string;
+};
+
 export type HeroContent = {
   titleStart: string;
   titleHighlight: string;
   description: string;
   screenAlt: string;
+  facts: HeroFact[];
 };
 
 export type AnswerContent = {
@@ -27,7 +42,6 @@ type FlowStep = {
 
 export type FlowContent = {
   label: string;
-  title: string;
   steps: FlowStep[];
 };
 
@@ -53,12 +67,21 @@ export type PrivacyContent = {
   securityNote: string;
 };
 
+export type TourToggleContent = {
+  pauseText: string;
+  playText: string;
+};
+
+export type ArchitectureNodeId =
+  "mobileApp" | "api" | "artificialIntelligence" | "database";
+
 export type ArchitectureStepId = "write" | "read" | "review" | "save";
 
 export type ArchitectureStep = {
   id: ArchitectureStepId;
   title: string;
   description: string;
+  dataLabel: string;
 };
 
 export type ArchitectureContent = {
@@ -66,15 +89,8 @@ export type ArchitectureContent = {
   title: string;
   description: string;
   draftNotice: string;
-  nodes: {
-    mobileApp: { name: string; note: string };
-    api: { name: string; note: string };
-    artificialIntelligence: { name: string };
-    database: { name: string };
-  };
+  nodes: Record<ArchitectureNodeId, { name: string; note?: string }>;
   steps: ArchitectureStep[];
-  pauseTourText: string;
-  playTourText: string;
 };
 
 export type TechnologyContent = {
@@ -120,11 +136,13 @@ export type WaitlistContent = {
 };
 
 type LandingContent = {
+  navigation: NavigationContent;
   hero: HeroContent;
   answer: AnswerContent;
   flow: FlowContent;
   projects: ProjectsContent;
   privacy: PrivacyContent;
+  tourToggle: TourToggleContent;
   architecture: ArchitectureContent;
   technology: TechnologyContent;
   questions: QuestionsContent;
@@ -134,6 +152,14 @@ type LandingContent = {
 
 export const landingContent: Record<Language, LandingContent> = {
   es: {
+    navigation: {
+      label: "Principal",
+      howItWorksText: "Cómo funciona",
+      projectsText: "Proyectos",
+      underTheHoodText: "Por dentro",
+      questionsText: "Preguntas",
+      waitlistText: "Lista de espera",
+    },
     hero: {
       titleStart: "Tus gastos,",
       titleHighlight: "como tú los dices.",
@@ -141,6 +167,11 @@ export const landingContent: Record<Language, LandingContent> = {
         "Son las 2:40. Acabas de pagar unos tacos. Escribes «Tacos 250» y ya sabes que el dinero te alcanza hasta el jueves.",
       screenAlt:
         "Pantalla de Inicio de Bitacoral: al ritmo actual, el dinero alcanza hasta el jueves 24.",
+      facts: [
+        { value: "1", description: "frase por gasto" },
+        { value: "0", description: "formularios que llenar" },
+        { value: "0", description: "datos bancarios que compartir" },
+      ],
     },
     answer: {
       intro: "Al ritmo actual, tu dinero te alcanza hasta el",
@@ -155,7 +186,6 @@ export const landingContent: Record<Language, LandingContent> = {
     },
     flow: {
       label: "Lenguaje natural",
-      title: "Escribe. Revisa. Guarda.",
       steps: [
         {
           id: "write",
@@ -217,6 +247,7 @@ export const landingContent: Record<Language, LandingContent> = {
       ],
       securityNote: "Tus datos están cifrados y protegidos.",
     },
+    tourToggle: { pauseText: "Pausar", playText: "Reproducir" },
     architecture: {
       label: "Por dentro",
       title: "Qué pasa cuando registras un gasto",
@@ -226,11 +257,11 @@ export const landingContent: Record<Language, LandingContent> = {
       nodes: {
         mobileApp: {
           name: "App móvil",
-          note: "Guarda en el teléfono con SQLite, sin internet.",
+          note: "SQLite en el teléfono · sin internet",
         },
         api: {
           name: "API",
-          note: "Verifica que el proyecto sea tuyo.",
+          note: "Verifica que el proyecto sea tuyo",
         },
         artificialIntelligence: { name: "Agente de IA" },
         database: { name: "Base de datos" },
@@ -239,28 +270,30 @@ export const landingContent: Record<Language, LandingContent> = {
         {
           id: "write",
           title: "Escribes",
+          dataLabel: "«Tacos 250»",
           description: "«Tacos 250» sale de la app hacia la API.",
         },
         {
           id: "read",
           title: "Bedrock la lee",
+          dataLabel: "Comida · $250.00",
           description: "Devuelve monto, concepto y categoría.",
         },
         {
           id: "review",
           title: "Lo revisas",
+          dataLabel: "Se registrará así",
           description:
             "La app muestra «Se registrará así». Todavía no se guarda nada.",
         },
         {
           id: "save",
           title: "Lo guardas",
+          dataLabel: "Sincronizar",
           description:
             "Se guarda en el teléfono y se sincroniza con Aurora cuando hay conexión.",
         },
       ],
-      pauseTourText: "Pausar recorrido",
-      playTourText: "Reproducir recorrido",
     },
     technology: {
       label: "Tecnología",
@@ -334,6 +367,14 @@ export const landingContent: Record<Language, LandingContent> = {
     },
   },
   en: {
+    navigation: {
+      label: "Main",
+      howItWorksText: "How it works",
+      projectsText: "Projects",
+      underTheHoodText: "Under the hood",
+      questionsText: "FAQ",
+      waitlistText: "Join the waitlist",
+    },
     hero: {
       titleStart: "Your expenses,",
       titleHighlight: "the way you say them.",
@@ -341,6 +382,11 @@ export const landingContent: Record<Language, LandingContent> = {
         "It's 2:40. You just paid for some tacos. You write “Tacos 250” and already know the money will last until Thursday.",
       screenAlt:
         "Bitacoral Home screen: at the current pace, the money lasts until Thursday the 24th.",
+      facts: [
+        { value: "1", description: "sentence per expense" },
+        { value: "0", description: "forms to fill in" },
+        { value: "0", description: "bank details to share" },
+      ],
     },
     answer: {
       intro: "At your current pace, your money lasts until",
@@ -355,7 +401,6 @@ export const landingContent: Record<Language, LandingContent> = {
     },
     flow: {
       label: "Natural language",
-      title: "Write. Check. Save.",
       steps: [
         {
           id: "write",
@@ -418,6 +463,7 @@ export const landingContent: Record<Language, LandingContent> = {
       ],
       securityNote: "Your data is encrypted and protected.",
     },
+    tourToggle: { pauseText: "Pause", playText: "Play" },
     architecture: {
       label: "Under the hood",
       title: "What happens when you record an expense",
@@ -427,11 +473,11 @@ export const landingContent: Record<Language, LandingContent> = {
       nodes: {
         mobileApp: {
           name: "Mobile app",
-          note: "Saves on the phone with SQLite, even offline.",
+          note: "SQLite on the phone · works offline",
         },
         api: {
           name: "API",
-          note: "Checks that the project is yours.",
+          note: "Checks the project is yours",
         },
         artificialIntelligence: { name: "AI agent" },
         database: { name: "Database" },
@@ -440,28 +486,30 @@ export const landingContent: Record<Language, LandingContent> = {
         {
           id: "write",
           title: "You type",
+          dataLabel: "“Tacos 250”",
           description: "“Tacos 250” goes from the app to the API.",
         },
         {
           id: "read",
           title: "Bedrock reads it",
+          dataLabel: "Food · $250.00",
           description: "It returns amount, item and category.",
         },
         {
           id: "review",
           title: "You check it",
+          dataLabel: "It will be saved as",
           description:
             "The app shows “It will be saved as”. Nothing is saved yet.",
         },
         {
           id: "save",
           title: "You save it",
+          dataLabel: "Sync",
           description:
             "It is saved on the phone and syncs to Aurora when there is a connection.",
         },
       ],
-      pauseTourText: "Pause tour",
-      playTourText: "Play tour",
     },
     technology: {
       label: "Technology",

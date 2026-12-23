@@ -28,7 +28,7 @@ function WaitlistForm({ content, language }: WaitlistFormProps) {
     }
   }
   return (
-    <div className="mx-auto max-w-xl">
+    <div className="mx-auto max-w-130">
       {status !== "succeeded" && (
         <form
           onSubmit={handleSubmit}
@@ -57,10 +57,10 @@ function WaitlistForm({ content, language }: WaitlistFormProps) {
           </button>
         </form>
       )}
-      <p role="status" className="mt-3 font-semibold">
+      <p role="status" className="mt-2 min-h-6 font-semibold">
         {content.statusMessages[status]}
       </p>
-      <p className="mt-1 text-sm text-white/80">{content.privacyNote}</p>
+      <p className="mt-3 text-sm text-white/80">{content.privacyNote}</p>
     </div>
   );
 }

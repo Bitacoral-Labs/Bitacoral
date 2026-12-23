@@ -1,0 +1,89 @@
+/* The logo is drawn at the center and moves to its place. Once per visit. */
+
+@custom-variant opening ([data-opening] &);
+
+[data-opening] {
+  --logo-center-x: calc(50vw - 60px);
+  --logo-center-y: calc(min(46vh, 480px) - 60px);
+  --logo-scale: 4;
+
+  @media (width < 48rem) {
+    --logo-scale: 3;
+  }
+
+  .opening-hero {
+    pointer-events: none;
+  }
+
+  .opening-icon {
+    animation: move-logo-to-its-place 1150ms linear backwards;
+  }
+
+  .opening-letter {
+    animation: opening-rise 520ms var(--ease-decelerate) backwards;
+    animation-delay: calc(1080ms + var(--letter-index) * 28ms);
+  }
+
+  .opening-navigation {
+    animation: opening-fade 600ms var(--ease-decelerate) 1000ms backwards;
+  }
+
+  .opening-copy > * {
+    animation: opening-rise 1000ms var(--ease-decelerate) 1200ms backwards;
+  }
+
+  .opening-copy > :nth-child(1) {
+    animation-delay: 1060ms;
+  }
+
+  .opening-copy > :nth-child(2) {
+    animation-delay: 1110ms;
+  }
+
+  .opening-phone {
+    animation: opening-phone-rise 1400ms var(--ease-decelerate) 1080ms backwards;
+  }
+}
+
+@keyframes move-logo-to-its-place {
+  0% {
+    opacity: 0;
+    transform: translate(var(--logo-center-x), var(--logo-center-y))
+      scale(calc(var(--logo-scale) * 0.7)) rotate(8deg);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  28% {
+    opacity: 1;
+    transform: translate(var(--logo-center-x), var(--logo-center-y))
+      scale(var(--logo-scale));
+  }
+  54% {
+    opacity: 1;
+    transform: translate(var(--logo-center-x), var(--logo-center-y))
+      scale(var(--logo-scale));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes opening-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes opening-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes opening-phone-rise {
+  from {
+    opacity: 0;
+    transform: translateY(120px);
+  }
+}

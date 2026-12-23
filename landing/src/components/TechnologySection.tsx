@@ -1,6 +1,7 @@
 import gitHubLogo from "../assets/icons/github-on-brand.svg";
 import { licenseUrl, repositoryUrl } from "../content/externalLinks";
 import type { TechnologyContent } from "../content/landingContent";
+import { sectionIds } from "../content/sectionIds";
 import { technologyGroups } from "../content/technologyGroups";
 import SectionHeading from "./SectionHeading";
 
@@ -10,12 +11,15 @@ type TechnologySectionProps = {
 
 function TechnologySection({ content }: TechnologySectionProps) {
   return (
-    <section id="technology" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+    <section
+      id={sectionIds.technology}
+      className="mx-auto max-w-6xl px-5 py-20 md:py-28"
+    >
       <SectionHeading label={content.label} title={content.title} />
       <p className="mt-6 max-w-3xl text-lg text-ink-muted">
         {content.description}
       </p>
-      <ul className="mt-12 grid grid-cols-2 gap-x-6 md:grid-cols-3 md:gap-x-12">
+      <ul className="rise-on-scroll mt-12 grid delay-180 grid-cols-2 gap-x-6 md:grid-cols-3 md:gap-x-12">
         {technologyGroups.map((group) => (
           <li key={group.id} className="border-t border-line py-8">
             <h3 className="text-ink-muted">{content.groupNames[group.id]}</h3>

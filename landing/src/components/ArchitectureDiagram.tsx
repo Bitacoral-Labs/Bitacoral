@@ -1,72 +1,101 @@
 import amazonApiGatewayLogo from "../assets/technologies/amazon-api-gateway.svg";
 import amazonAuroraLogo from "../assets/technologies/amazon-aurora.svg";
 import amazonBedrockLogo from "../assets/technologies/amazon-bedrock.svg";
-import reactLogo from "../assets/technologies/react.svg";
+import reactLogo from "../assets/technologies/react-on-dark.svg";
 import { architectureTour } from "../content/architectureTour";
 import type {
   ArchitectureContent,
-  ArchitectureStepId,
+  ArchitectureNodeId,
+  ArchitectureStep,
 } from "../content/landingContent";
+import ArchitectureConnections from "./ArchitectureConnections";
 import ArchitectureNode from "./ArchitectureNode";
-import ConnectionLine from "./ConnectionLine";
+
+type NodeDesign = {
+  id: ArchitectureNodeId;
+  logo: string;
+  technologies: string;
+  position: string;
+};
+
+const nodeDesigns: NodeDesign[] = [
+  {
+    id: "mobileApp",
+    logo: reactLogo,
+    technologies: "React Native + Expo",
+    position: "lg:top-37.5 lg:left-7.5",
+  },
+  {
+    id: "api",
+    logo: amazonApiGatewayLogo,
+    technologies: "Amazon API Gateway · AWS Lambda",
+    position: "lg:top-37.5 lg:left-107.5",
+  },
+  {
+    id: "artificialIntelligence",
+    logo: amazonBedrockLogo,
+    technologies: "Amazon Bedrock",
+    position: "lg:top-70 lg:left-212.5",
+  },
+  {
+    id: "database",
+    logo: amazonAuroraLogo,
+    technologies: "Amazon Aurora · PostgreSQL",
+    position: "lg:top-5 lg:left-212.5",
+  },
+];
 
 type ArchitectureDiagramProps = {
   nodes: ArchitectureContent["nodes"];
-  activeStepId: ArchitectureStepId;
+  activeStep: ArchitectureStep;
   isPlaying: boolean;
 };
 
 function ArchitectureDiagram({
   nodes,
-  activeStepId,
+  activeStep,
   isPlaying,
 }: ArchitectureDiagramProps) {
-  const { activeNodes, appToApi, apiToServices } =
-    architectureTour[activeStepId];
+  const { activeNodes, activeConnections, dataPath } =
+    architectureTour[activeStep.id];
 
   return (
-    <div className="grid lg:grid-cols-[1fr_4rem_3fr] lg:items-center">
-      <ArchitectureNode
-        logo={reactLogo}
-        name={nodes.mobileApp.name}
-        technologies="React Native + Expo"
-        note={nodes.mobileApp.note}
-        isActive={activeNodes.includes("mobileApp")}
-      />
-      <ConnectionLine
-        key={activeStepId}
-        dataDirection={isPlaying ? appToApi : undefined}
-      />
-      <div className="rounded-4xl border-2 border-dashed border-brand-subtle/40 p-5">
-        <p className="mb-4 text-sm font-semibold text-brand-subtle">AWS</p>
-        <div className="grid lg:grid-cols-[1fr_4rem_1fr] lg:items-center">
-          <ArchitectureNode
-            logo={amazonApiGatewayLogo}
-            name={nodes.api.name}
-            technologies="Amazon API Gateway · AWS Lambda"
-            note={nodes.api.note}
-            isActive={activeNodes.includes("api")}
-          />
-          <ConnectionLine
-            key={activeStepId}
-            dataDirection={isPlaying ? apiToServices : undefined}
-          />
-          <div className="grid gap-5">
-            <ArchitectureNode
-              logo={amazonBedrockLogo}
-              name={nodes.artificialIntelligence.name}
-              technologies="Amazon Bedrock"
-              isActive={activeNodes.includes("artificialIntelligence")}
-            />
-            <ArchitectureNode
-              logo={amazonAuroraLogo}
-              name={nodes.database.name}
-              technologies="Amazon Aurora · PostgreSQL"
-              isActive={activeNodes.includes("database")}
-            />
-          </div>
-        </div>
+    <div className="relative mx-auto lg:h-110 lg:w-270 lg:[zoom:0.85] xl:[zoom:1]">
+      <div
+        aria-hidden="true"
+        className="absolute -top-6 left-100 hidden h-122 w-175 rounded-4xl border border-dashed border-brand-subtle/40 lg:block"
+      >
+        <span className="absolute -top-3 left-6 bg-brand-strong px-2.5 text-sm font-semibold text-brand-subtle">
+          AWS
+        </span>
       </div>
+      <ArchitectureConnections
+        key={activeStep.id}
+        activeConnections={activeConnections}
+      />
+      {isPlaying && (
+        <span
+          key={activeStep.dataLabel}
+          aria-hidden="true"
+          style={{ offsetPath: `path("${dataPath}")` }}
+          className="travel-connection absolute top-0 left-0 hidden rounded-full bg-brand-subtle px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-brand shadow-lg lg:block"
+        >
+          {activeStep.dataLabel}
+        </span>
+      )}
+      <ul className="grid gap-7 lg:block">
+        {nodeDesigns.map(({ id, logo, technologies, position }) => (
+          <ArchitectureNode
+            key={id}
+            logo={logo}
+            name={nodes[id].name}
+            technologies={technologies}
+            note={nodes[id].note}
+            position={position}
+            isActive={activeNodes.includes(id)}
+          />
+        ))}
+      </ul>
     </div>
   );
 }

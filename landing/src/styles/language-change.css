@@ -1,0 +1,55 @@
+/* Only the hero text changes: it leaves with a blur and the new one enters. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.language-change-text {
+  view-transition-name: hero-text;
+}
+
+/* Same name in both pages: the browser slides it from ES to EN. */
+.language-thumb {
+  view-transition-name: language-thumb;
+}
+
+::view-transition-group(language-thumb) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+
+/* The letters stay above the white circle while it slides. */
+::view-transition-group(language-es),
+::view-transition-group(language-en) {
+  z-index: 1;
+}
+
+::view-transition-group(hero-text) {
+  animation: none;
+}
+
+::view-transition-old(hero-text) {
+  animation: leave-with-blur 200ms ease-in both;
+}
+
+::view-transition-new(hero-text) {
+  animation: enter-with-blur 560ms var(--ease-decelerate) 200ms both;
+}
+
+@keyframes leave-with-blur {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+    filter: blur(3px);
+  }
+}
+
+@keyframes enter-with-blur {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+}

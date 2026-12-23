@@ -24,7 +24,7 @@ function PrivacySection({ content }: PrivacySectionProps) {
       <div className="text-center">
         <SectionHeading label={content.label} title={content.title} />
       </div>
-      <ul className="mt-12 grid divide-y divide-line rounded-4xl border border-line bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
+      <ul className="rise-on-scroll mt-12 delay-180 grid divide-y divide-line rounded-4xl border border-line bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
         {content.benefits.map((benefit) => (
           <li key={benefit.id} className="p-7 md:p-9">
             <span className="inline-flex size-14 items-center justify-center rounded-full bg-brand-tint">

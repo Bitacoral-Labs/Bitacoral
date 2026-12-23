@@ -1,0 +1,16 @@
+/* The answer grows from zero height instead of appearing at once. */
+
+.smooth-details::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 420ms var(--ease-decelerate),
+    opacity 300ms ease-out,
+    content-visibility 420ms allow-discrete;
+}
+
+.smooth-details[open]::details-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}

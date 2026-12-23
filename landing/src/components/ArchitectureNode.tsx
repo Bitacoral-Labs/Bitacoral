@@ -3,6 +3,7 @@ type ArchitectureNodeProps = {
   name: string;
   technologies: string;
   note?: string;
+  position: string;
   isActive: boolean;
 };
 
@@ -11,21 +12,26 @@ function ArchitectureNode({
   name,
   technologies,
   note,
+  position,
   isActive,
 }: ArchitectureNodeProps) {
   return (
-    <div
-      className={`rounded-3xl border bg-brand p-5 transition duration-500 ${
+    <li
+      className={`relative rounded-3xl border p-4.5 transition duration-400 lg:absolute lg:min-h-35 lg:w-55 ${position} ${
         isActive
-          ? "-translate-y-1 border-brand-subtle ring-2 ring-brand-subtle"
-          : "border-white/20"
+          ? "border-brand-subtle bg-brand-surface-active lg:-translate-y-0.75"
+          : "border-white/20 bg-brand-surface"
       }`}
     >
-      <img src={logo} alt="" className="size-12 rounded-xl bg-white p-1.5" />
-      <h3 className="mt-4 text-xl font-semibold">{name}</h3>
-      <p className="mt-1 text-white/80">{technologies}</p>
-      {note && <p className="mt-3 text-sm text-brand-subtle">{note}</p>}
-    </div>
+      <img src={logo} alt="" className="size-12" />
+      <h3 className="mt-3 text-lg leading-6 font-semibold">{name}</h3>
+      <p className="mt-1 text-sm text-white/80">{technologies}</p>
+      {note && (
+        <p className="mt-3 inline-block rounded-2xl bg-white/10 px-2.5 py-1 text-xs">
+          {note}
+        </p>
+      )}
+    </li>
   );
 }
 

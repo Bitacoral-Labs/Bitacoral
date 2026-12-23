@@ -1,32 +1,52 @@
 import type { Language } from "../content/landingContent";
 
-type LanguageSwitchProps = {
-  currentLanguage: Language;
-};
-
 type LanguagePage = {
   language: Language;
+  shortName: string;
   name: string;
   path: string;
 };
 
-const otherLanguagePage: Record<Language, LanguagePage> = {
-  es: { language: "en", name: "English", path: "/en/" },
-  en: { language: "es", name: "Español", path: "/" },
+const languagePages: LanguagePage[] = [
+  { language: "es", shortName: "ES", name: "Español", path: "/" },
+  { language: "en", shortName: "EN", name: "English", path: "/en/" },
+];
+
+type LanguageSwitchProps = {
+  currentLanguage: Language;
 };
 
 function LanguageSwitch({ currentLanguage }: LanguageSwitchProps) {
-  const otherPage = otherLanguagePage[currentLanguage];
-
   return (
-    <a
-      href={otherPage.path}
-      hrefLang={otherPage.language}
-      lang={otherPage.language}
-      className="inline-flex h-11 items-center rounded-full border border-white/40 px-5 font-medium"
-    >
-      {otherPage.name}
-    </a>
+    <ul className="flex rounded-full border border-white/35 p-0.75 text-sm font-semibold">
+      {languagePages.map(({ language, shortName, name, path }) => {
+        const isCurrent = language === currentLanguage;
+
+        return (
+          <li key={language} className="relative">
+            {isCurrent && (
+              <span
+                aria-hidden="true"
+                className="language-thumb absolute inset-0 rounded-full bg-white shadow-md"
+              />
+            )}
+            <a
+              href={path}
+              hrefLang={language}
+              lang={language}
+              aria-label={name}
+              style={{ viewTransitionName: `language-${language}` }}
+              aria-current={isCurrent ? "page" : undefined}
+              className={`relative flex h-9 w-11 items-center justify-center ${
+                isCurrent ? "text-brand" : "text-white/75"
+              }`}
+            >
+              {shortName}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

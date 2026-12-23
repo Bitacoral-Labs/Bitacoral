@@ -13,7 +13,7 @@ function ArchitectureSteps({
   onSelectStep,
 }: ArchitectureStepsProps) {
   return (
-    <ol className="mt-12 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+    <ol className="mt-14 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
       {steps.map((step, index) => {
         const isActive = index === activeStepIndex;
 
@@ -23,13 +23,13 @@ function ArchitectureSteps({
               type="button"
               aria-current={isActive ? "step" : undefined}
               onClick={() => onSelectStep(index)}
-              className={`flex h-full w-full cursor-pointer items-start gap-3 rounded-2xl border p-4 text-left transition duration-500 ${
+              className={`flex h-full w-full cursor-pointer items-start gap-3 rounded-2xl border p-4 text-left transition duration-400 ${
                 isActive
-                  ? "border-brand-subtle bg-brand"
-                  : "border-white/20 hover:border-white/50"
+                  ? "border-brand-subtle/60 bg-brand-subtle/12"
+                  : "border-white/15 hover:border-white/40"
               }`}
             >
-              <StepNumber value={index + 1} />
+              <StepNumber value={index + 1} isActive={isActive} />
               <span>
                 <span className="block text-lg font-semibold">
                   {step.title}

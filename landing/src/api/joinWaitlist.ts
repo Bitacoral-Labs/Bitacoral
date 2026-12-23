@@ -20,6 +20,6 @@ export async function joinWaitlist(entry: WaitlistEntry): Promise<void> {
     },
   );
   if (!response.ok) {
-        throw new Error(`Waitlist request failed with status ${response.status}`);
+    throw new Error(`Waitlist request failed with status ${response.status}`);
   }
 }
