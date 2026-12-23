@@ -1,6 +1,6 @@
-import homeScreen from "../assets/screens/home.png";
-import reviewExpenseScreen from "../assets/screens/review-expense.png";
-import writeExpenseScreen from "../assets/screens/write-expense.png";
+import homeScreen from "../assets/screens/home.webp";
+import reviewExpenseScreen from "../assets/screens/review-expense.webp";
+import writeExpenseScreen from "../assets/screens/write-expense.webp";
 import type {
   FlowContent,
   FlowStepId,
@@ -54,12 +54,14 @@ function FlowSection({ content, tourToggleContent }: FlowSectionProps) {
             <li key={step.id} className="rise-on-scroll delay-180">
               <div
                 className={`transition duration-700 ${
-                  index === activeStepIndex
-                    ? "md:-translate-y-2"
-                    : "md:opacity-80"
+                  index === activeStepIndex ? "md:-translate-y-2" : ""
                 }`}
               >
-                <div className="mx-auto max-w-75">
+                <div
+                  className={`mx-auto max-w-75 transition-opacity duration-700 ${
+                    index === activeStepIndex ? "" : "md:opacity-80"
+                  }`}
+                >
                   <PhoneScreen
                     imageSrc={screenByStep[step.id]}
                     alt={step.screenAlt}

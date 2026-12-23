@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import homeScreen from "../assets/screens/home.png";
+import homeScreen from "../assets/screens/home.webp";
 import type {
   HeroContent,
   Language,

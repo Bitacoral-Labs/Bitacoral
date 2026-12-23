@@ -35,7 +35,7 @@ function LanguageSwitch({ selectedLanguage, onSelect }: LanguageSwitchProps) {
                 href={path}
                 hrefLang={language}
                 lang={language}
-                aria-label={name}
+                aria-label={`${shortName} (${name})`}
                 aria-current={isSelected ? "page" : undefined}
                 onClick={(event) => handleClick(event, language)}
                 className={`flex h-9 w-11 items-center justify-center rounded-full transition-colors duration-300 ${

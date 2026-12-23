@@ -1,5 +1,5 @@
-import projectDetailScreen from "../assets/screens/project-detail.png";
-import projectsScreen from "../assets/screens/projects.png";
+import projectDetailScreen from "../assets/screens/project-detail.webp";
+import projectsScreen from "../assets/screens/projects.webp";
 import type { ProjectsContent } from "../content/landingContent";
 import { sectionIds } from "../content/sectionIds";
 import PhoneScreen from "./PhoneScreen";
