@@ -4,13 +4,13 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
 >
   <url>
-    <loc>https://bitacoral.dvleu.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://bitacoral.dvleu.dev/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://bitacoral.dvleu.dev/en/" />
+    <loc>https://bitacoral.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitacoral.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitacoral.com/en/" />
   </url>
   <url>
-    <loc>https://bitacoral.dvleu.dev/en/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://bitacoral.dvleu.dev/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://bitacoral.dvleu.dev/en/" />
+    <loc>https://bitacoral.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitacoral.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitacoral.com/en/" />
   </url>
 </urlset>

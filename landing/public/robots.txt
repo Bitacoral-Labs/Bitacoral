@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bitacoral.dvleu.dev/sitemap.xml
+Sitemap: https://bitacoral.com/sitemap.xml
