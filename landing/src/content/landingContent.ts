@@ -1,3 +1,4 @@
+import type { TechnologyGroupId } from "./technologyGroups";
 export type Language = "es" | "en";
 
 export type HeroContent = {
@@ -52,12 +53,49 @@ export type PrivacyContent = {
   securityNote: string;
 };
 
+type ArchitectureStep = {
+  title: string;
+  description: string;
+};
+
+export type ArchitectureContent = {
+  label: string;
+  title: string;
+  description: string;
+  draftNotice: string;
+  nodes: {
+    mobileApp: { name: string; note: string };
+    api: { name: string; note: string };
+    artificialIntelligence: { name: string };
+    database: { name: string };
+  };
+  steps: ArchitectureStep[];
+};
+
+export type TechnologyContent = {
+  label: string;
+  title: string;
+  description: string;
+  groupNames: Record<TechnologyGroupId, string>;
+  licenseSummary: string;
+  licenseLinkText: string;
+  repositoryLinkText: string;
+};
+
+export type FooterContent = {
+  technologyLinkText: string;
+  copyright: string;
+};
+
 type LandingContent = {
   hero: HeroContent;
   answer: AnswerContent;
   flow: FlowContent;
   projects: ProjectsContent;
   privacy: PrivacyContent;
+  architecture: ArchitectureContent;
+  technology: TechnologyContent;
+  footer: FooterContent;
 };
 
 export const landingContent: Record<Language, LandingContent> = {
@@ -145,6 +183,67 @@ export const landingContent: Record<Language, LandingContent> = {
       ],
       securityNote: "Tus datos están cifrados y protegidos.",
     },
+    architecture: {
+      label: "Por dentro",
+      title: "Qué pasa cuando registras un gasto",
+      description:
+        "La IA solo lee tu frase. Tú revisas el resultado. Al confirmar, el gasto se guarda primero en el teléfono y se sincroniza con la nube cuando hay conexión.",
+      draftNotice: "Arquitectura en diseño: puede cambiar",
+      nodes: {
+        mobileApp: {
+          name: "App móvil",
+          note: "Guarda en el teléfono con SQLite, sin internet.",
+        },
+        api: {
+          name: "API",
+          note: "Verifica que el proyecto sea tuyo.",
+        },
+        artificialIntelligence: { name: "Agente de IA" },
+        database: { name: "Base de datos" },
+      },
+      steps: [
+        {
+          title: "Escribes",
+          description: "«Tacos 250» sale de la app hacia la API.",
+        },
+        {
+          title: "Bedrock la lee",
+          description: "Devuelve monto, concepto y categoría.",
+        },
+        {
+          title: "Lo revisas",
+          description:
+            "La app muestra «Se registrará así». Todavía no se guarda nada.",
+        },
+        {
+          title: "Lo guardas",
+          description:
+            "Se guarda en el teléfono y se sincroniza con Aurora cuando hay conexión.",
+        },
+      ],
+    },
+    technology: {
+      label: "Tecnología",
+      title: "Código abierto, por diseño.",
+      description:
+        "Bitacoral es de código abierto con licencia GPLv3: todo el código es público en GitHub. Una aplicación multiplataforma que combina almacenamiento local, servicios en la nube e inteligencia artificial.",
+      groupNames: {
+        mobile: "Aplicación móvil",
+        server: "Servidor",
+        database: "Base de datos",
+        cloud: "Nube",
+        artificialIntelligence: "IA",
+        infrastructure: "Infraestructura",
+      },
+      licenseSummary:
+        "Puedes usar, estudiar, modificar y compartir el código. Toda versión modificada que se distribuya debe publicarse también con GPLv3 y con su código fuente.",
+      licenseLinkText: "Leer la licencia",
+      repositoryLinkText: "Ver código en GitHub",
+    },
+    footer: {
+      technologyLinkText: "Tecnología",
+      copyright: "© 2026 Bitacoral. Hecho en México.",
+    },
   },
   en: {
     hero: {
@@ -229,6 +328,67 @@ export const landingContent: Record<Language, LandingContent> = {
         },
       ],
       securityNote: "Your data is encrypted and protected.",
+    },
+    architecture: {
+      label: "Under the hood",
+      title: "What happens when you record an expense",
+      description:
+        "The AI only reads your sentence. You check the result. When you confirm, the expense is saved on the phone first and syncs to the cloud when there is a connection.",
+      draftNotice: "Architecture in progress: it may change",
+      nodes: {
+        mobileApp: {
+          name: "Mobile app",
+          note: "Saves on the phone with SQLite, even offline.",
+        },
+        api: {
+          name: "API",
+          note: "Checks that the project is yours.",
+        },
+        artificialIntelligence: { name: "AI agent" },
+        database: { name: "Database" },
+      },
+      steps: [
+        {
+          title: "You type",
+          description: "“Tacos 250” goes from the app to the API.",
+        },
+        {
+          title: "Bedrock reads it",
+          description: "It returns amount, item and category.",
+        },
+        {
+          title: "You check it",
+          description:
+            "The app shows “It will be saved as”. Nothing is saved yet.",
+        },
+        {
+          title: "You save it",
+          description:
+            "It is saved on the phone and syncs to Aurora when there is a connection.",
+        },
+      ],
+    },
+    technology: {
+      label: "Technology",
+      title: "Open source by design.",
+      description:
+        "Bitacoral is open source under the GPLv3 license: all the code is public on GitHub. A cross-platform app that combines local storage, cloud services and artificial intelligence.",
+      groupNames: {
+        mobile: "Mobile app",
+        server: "Server",
+        database: "Database",
+        cloud: "Cloud",
+        artificialIntelligence: "AI",
+        infrastructure: "Infrastructure",
+      },
+      licenseSummary:
+        "You can use, study, change and share the code. Any modified version you distribute must also be released under GPLv3, with its source code.",
+      licenseLinkText: "Read the license",
+      repositoryLinkText: "View code on GitHub",
+    },
+    footer: {
+      technologyLinkText: "Technology",
+      copyright: "© 2026 Bitacoral. Made in Mexico.",
     },
   },
 };

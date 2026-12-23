@@ -3,6 +3,7 @@ import projectsScreen from "../assets/screens/projects.png";
 import type { ProjectsContent } from "../content/landingContent";
 import PhoneScreen from "./PhoneScreen";
 import SectionHeading from "./SectionHeading";
+import StepNumber from "./StepNumber";
 
 type ProjectsSectionProps = {
   content: ProjectsContent;
@@ -16,12 +17,7 @@ function ProjectsSection({ content }: ProjectsSectionProps) {
         <ol className="mt-8 divide-y divide-line border-y border-line">
           {content.steps.map((step, index) => (
             <li key={step} className="flex items-start gap-3 py-4 text-lg">
-              <span
-                aria-hidden="true"
-                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-subtle text-sm font-bold text-brand"
-              >
-                {index + 1}
-              </span>
+              <StepNumber value={index + 1} />
               {step}
             </li>
           ))}
