@@ -1,6 +1,6 @@
 #? This file defines the resources and configurations for setting up GitHub OIDC integration with AWS, allowing GitHub Actions to assume an IAM role for managing infrastructure.
 locals {
-  github_subject_prefix = "repo:DvLeu@108154987/lanalog@1502440787"
+  github_subject_prefix = "repo:Bitacoral-Labs@372050923/Bitacoral@1502440787"
   aws_region            = "us-east-2"
   account_id            = data.aws_caller_identity.current.account_id
 }
