@@ -30,7 +30,7 @@ function Hero({
           {content.titleStart}{" "}
           <span className="text-brand-subtle">{content.titleHighlight}</span>
         </h1>
-        <p className="mx-auto mt-5.5 mb-5.5 max-w-155 text-lg text-white/85 md:text-xl md:leading-7.5">
+        <p className="mx-auto mt-5.5 mb-5.5 max-w-155 text-lg text-pretty text-white/85 md:text-xl md:leading-7.5">
           {content.description}
         </p>
         <WaitlistForm content={waitlistFormContent} language={language} />
