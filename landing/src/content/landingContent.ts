@@ -168,8 +168,8 @@ export const landingContent: Record<Language, LandingContent> = {
       waitlistText: "Lista de espera",
     },
     hero: {
-      titleStart: "Anota tus gastos",
-      titleHighlight: "y ve si te alcanza.",
+      titleStart: "Tus gastos,",
+      titleHighlight: "como tú los dices.",
       description:
         "Bitacoral es una app para llevar tus gastos. Escribes «Tacos 250», se guarda y ves hasta qué día te alcanza el dinero.",
       screenAlt:
@@ -393,8 +393,8 @@ export const landingContent: Record<Language, LandingContent> = {
       waitlistText: "Join the waitlist",
     },
     hero: {
-      titleStart: "Write what you spend",
-      titleHighlight: "and see if it lasts.",
+      titleStart: "Your expenses,",
+      titleHighlight: "the way you say them.",
       description:
         "Bitacoral is an app to keep track of your spending. You type “Tacos 250”, it gets saved, and you see which day your money lasts until.",
       screenAlt:

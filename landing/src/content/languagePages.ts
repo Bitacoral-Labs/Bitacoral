@@ -13,13 +13,13 @@ export const languagePages: Record<Language, LanguagePage> = {
     shortName: "ES",
     name: "Español",
     path: "/",
-    title: "Bitacoral · Anota tus gastos y ve si te alcanza",
+    title: "Bitacoral · Tus gastos, como tú los dices",
   },
   en: {
     shortName: "EN",
     name: "English",
     path: "/en/",
-    title: "Bitacoral · Write what you spend and see if it lasts",
+    title: "Bitacoral · Your expenses, the way you say them",
   },
 };
 
