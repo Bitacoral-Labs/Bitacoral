@@ -18,7 +18,7 @@ class SqlAlchemyWaitlistRepository:
             .values(
                 email_address=entry.email_address.value,
                 language=entry.language,
-                registered_at=entry.registered_at_utc,
+                registered_at_utc=entry.registered_at_utc,
             )
             .on_conflict_do_nothing(index_elements=[WaitlistEntryModel.email_address])
         )

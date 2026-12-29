@@ -15,4 +15,4 @@ class WaitlistEntryModel(Base):
 
     email_address: Mapped[str] = mapped_column(primary_key=True)
     language: Mapped[str]
-    registered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    registered_at_utc: Mapped[datetime] = mapped_column(DateTime(timezone=True))

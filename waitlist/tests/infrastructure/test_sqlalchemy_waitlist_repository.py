@@ -45,7 +45,8 @@ def read_stored_rows(
     with session_factory() as session:
         stored_entries = session.scalars(select(WaitlistEntryModel)).all()
         return [
-            (entry.email_address, entry.language, entry.registered_at) for entry in stored_entries
+            (entry.email_address, entry.language, entry.registered_at_utc)
+            for entry in stored_entries
         ]
 
 
