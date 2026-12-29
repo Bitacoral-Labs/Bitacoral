@@ -1,4 +1,4 @@
-# Lanalog
+# Bitacoral
 
 Mobile app to track personal expenses, organized by project.
 
