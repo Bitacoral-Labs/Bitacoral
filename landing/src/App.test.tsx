@@ -11,7 +11,10 @@ test("changes the language without losing the typed email", async () => {
 
   await user.click(screen.getByRole("link", { name: "EN (English)" }));
 
-  await screen.findByRole("heading", { level: 1, name: /your expenses/i });
+  await screen.findByRole("heading", {
+    level: 1,
+    name: /write what you spend/i,
+  });
   const [englishInput] = screen.getAllByLabelText("Email");
   expect(englishInput).toHaveProperty("value", "ana@example.com");
   expect(document.documentElement.lang).toBe("en");

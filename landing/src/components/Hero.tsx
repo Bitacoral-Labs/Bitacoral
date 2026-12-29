@@ -26,11 +26,11 @@ function Hero({
     <section className="hero-background overflow-hidden rounded-4xl bg-brand px-6 pt-6 text-white">
       {navigation}
       <div className="opening-copy language-change-text mx-auto max-w-203 py-14 text-center">
-        <h1 className="text-5xl font-extrabold tracking-tight md:text-[5.25rem] md:leading-[1.02]">
+        <h1 className="text-5xl font-extrabold tracking-tight text-balance md:text-[5.25rem] md:leading-[1.02]">
           {content.titleStart}{" "}
           <span className="text-brand-subtle">{content.titleHighlight}</span>
         </h1>
-        <p className="mx-auto mt-5.5 mb-5.5 max-w-155 text-lg text-white/85 md:text-xl md:leading-7.5">
+        <p className="mx-auto mt-5.5 mb-5.5 max-w-155 text-lg text-pretty text-white/85 md:text-xl md:leading-7.5">
           {content.description}
         </p>
         <WaitlistForm content={waitlistFormContent} language={language} />
