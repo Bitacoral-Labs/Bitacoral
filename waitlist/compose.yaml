@@ -1,0 +1,9 @@
+services:
+  database:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: waitlist
+      POSTGRES_PASSWORD: waitlist
+      POSTGRES_DB: waitlist
+    ports:
+      - "127.0.0.1:5433:5432"
