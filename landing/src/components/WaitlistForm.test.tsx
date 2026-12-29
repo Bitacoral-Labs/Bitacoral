@@ -17,6 +17,8 @@ async function submitEmail(email: string) {
 }
 
 beforeEach(() => {
+  // Without motion the confirmation does not wait for the animation.
+  vi.stubGlobal("matchMedia", () => ({ matches: true }));
   vi.mocked(joinWaitlist).mockReset();
 });
 
@@ -29,7 +31,24 @@ test("sends the email and confirms it", async () => {
     email: "ana@example.com",
     language: "es",
   });
-  await screen.findByText(content.statusMessages.succeeded);
+  await screen.findByText(content.confirmation.title);
+  screen.getByText("ana@example.com");
+});
+
+test("offers an empty form to add another email", async () => {
+  vi.mocked(joinWaitlist).mockResolvedValue();
+  await submitEmail("ana@example.com");
+
+  const user = userEvent.setup();
+  await user.click(
+    await screen.findByRole("button", {
+      name: content.confirmation.changeEmailText,
+    }),
+  );
+
+  const emptyInput = await screen.findByLabelText(content.emailLabel);
+  expect(emptyInput).toHaveProperty("value", "");
+  expect(document.activeElement).toBe(emptyInput);
 });
 
 test("keeps the form and explains when sending fails", async () => {

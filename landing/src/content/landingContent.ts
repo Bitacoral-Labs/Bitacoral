@@ -118,14 +118,22 @@ export type QuestionsContent = {
   items: Question[];
 };
 
-export type WaitlistStatus = "idle" | "sending" | "succeeded" | "failed";
+export type WaitlistConfirmationContent = {
+  title: string;
+  emailLabel: string;
+  nextStepLabel: string;
+  nextStep: string;
+  note: string;
+  changeEmailText: string;
+};
 
 export type WaitlistFormContent = {
   emailLabel: string;
   emailPlaceholder: string;
   submitText: string;
-  statusMessages: Record<WaitlistStatus, string>;
+  statusMessages: { sending: string; failed: string };
   privacyNote: string;
+  confirmation: WaitlistConfirmationContent;
 };
 
 export type WaitlistContent = {
@@ -155,7 +163,7 @@ export const landingContent: Record<Language, LandingContent> = {
       label: "Principal",
       howItWorksText: "Cómo funciona",
       projectsText: "Proyectos",
-      underTheHoodText: "Por dentro",
+      underTheHoodText: "Tecnología",
       questionsText: "Preguntas",
       waitlistText: "Lista de espera",
     },
@@ -163,95 +171,97 @@ export const landingContent: Record<Language, LandingContent> = {
       titleStart: "Tus gastos,",
       titleHighlight: "como tú los dices.",
       description:
-        "Son las 2:40. Acabas de pagar unos tacos. Escribes «Tacos 250» y ya sabes que el dinero te alcanza hasta el jueves.",
+        "Bitacoral es una app para llevar tus gastos. Escribes «Tacos 250», se guarda y ves hasta qué día te alcanza el dinero.",
       screenAlt:
-        "Pantalla de Inicio de Bitacoral: al ritmo actual, el dinero alcanza hasta el jueves 24.",
+        "Pantalla de Inicio de Bitacoral: te quedan $6,720 para 7 días. Si sigues gastando igual, el dinero se te acaba el jueves 24.",
       facts: [
-        { value: "1", description: "frase por gasto" },
+        { value: "1", description: "frase para anotar un gasto" },
         { value: "0", description: "formularios que llenar" },
-        { value: "0", description: "datos bancarios que compartir" },
+        { value: "0", description: "datos de tu banco" },
       ],
     },
     answer: {
-      intro: "Al ritmo actual, tu dinero te alcanza hasta el",
+      intro: "Si sigues gastando igual, el dinero te alcanza hasta el",
       lastCoveredDay: "jueves 24",
-      payday: "y tu pago llega el 26.",
+      payday: "y te pagan hasta el 26.",
       explanation:
-        "Bitacoral no te muestra gráficas para que las descifres. Hace las cuentas con lo que registras y te dice el resultado: si llegas a tu pago y cuánto puedes gastar al día para llegar.",
+        "Esto es lo que ves al abrir la app. Sale de los gastos que vas anotando y de la fecha en que te pagan. En este ejemplo puedes gastar hasta $960 al día para llegar al 26.",
       amounts: [
-        { name: "Disponible", value: "$6,720.00" },
-        { name: "Por día, hasta", value: "$960" },
+        { name: "Te quedan", value: "$6,720.00" },
+        { name: "Puedes gastar al día", value: "$960" },
       ],
     },
     flow: {
-      label: "Lenguaje natural",
+      label: "Cómo funciona",
       steps: [
         {
           id: "write",
           title: "Escribe",
-          description: "Como lo dirías.",
+          description: "Pones el gasto como te salga: «Tacos 250 ayer».",
           screenAlt:
             "Registrar gasto con la frase «Tacos 250 ayer» mientras la app la interpreta.",
         },
         {
           id: "review",
           title: "Revisa",
-          description: "Ve lo que entendió la app y corrígelo si hace falta.",
+          description:
+            "Ves si el monto, la fecha y la categoría están bien. Si no, los cambias.",
           screenAlt:
-            "La app muestra «Se registrará así»: $250.00, Tacos, Comida, ayer 18 dic, proyecto Personal.",
+            "La app muestra «Se registrará así»: $250, Tacos, Comida, ayer 18 dic, proyecto Personal.",
         },
         {
           id: "save",
           title: "Guarda",
-          description: "Inicio se actualiza al momento.",
+          description:
+            "El gasto se guarda y se actualiza hasta qué día te alcanza.",
           screenAlt: "Inicio actualizado después de guardar.",
         },
       ],
     },
     projects: {
       label: "Proyectos y ahorros",
-      title: "Cada gasto en su caja.",
+      title: "Separa tus gastos por proyecto.",
       steps: [
-        "Pon un presupuesto a cada proyecto, o una meta si es un ahorro.",
-        "Cada gasto entra a su proyecto al registrarlo.",
-        "Un aviso corto te dice cuando algo se sale de lo previsto.",
+        "Haz un proyecto para la casa, otro para un viaje y otro para regalos.",
+        "Le puedes poner un presupuesto, o una meta si estás ahorrando.",
+        "Si te estás pasando, la app te avisa.",
       ],
       projectsScreenAlt:
         "Pantalla Proyectos con cajas de color: Personal, Viaje a Cancún, Casa, Regalos y dos ahorros.",
       projectDetailsScreenAlt:
-        "Detalle del Viaje a Cancún: $8,900.00 gastados; quedan $1,100 de $10,000.",
+        "Detalle del Viaje a Cancún: $8,900 gastados; quedan $1,100 de $10,000.",
     },
     privacy: {
       label: "Privacidad y uso sin internet",
-      title: "Funciona sin señal y sin tu banco.",
+      title: "Sirve sin internet y no te pide datos del banco.",
       benefits: [
         {
           id: "offline",
-          title: "Funciona sin internet",
+          title: "Puedes usarla sin internet",
           description:
-            "Sin señal registras el gasto a mano. Se guarda en el teléfono y se sincroniza cuando vuelve la conexión.",
+            "Si no hay señal, llenas el gasto a mano y se guarda en el teléfono. Cuando vuelve el internet, se sincroniza.",
         },
         {
           id: "bank",
-          title: "No necesitas conectar tu banco",
+          title: "No se conecta a tu banco",
           description:
-            "Tú registras tus gastos. La app no pide datos bancarios.",
+            "Los gastos los anotas tú. La app no te pide tu tarjeta ni tu cuenta.",
         },
         {
           id: "backup",
-          title: "Respalda tus datos cuando quieras",
+          title: "No tienes que crear una cuenta",
           description:
-            "Empieza sin cuenta. Cuando crees una, tus gastos se respaldan y los recuperas en otro teléfono.",
+            "Si creas una, tus gastos se respaldan y los tienes ahí cuando cambies de teléfono.",
         },
       ],
-      securityNote: "Tus datos están cifrados y protegidos.",
+      securityNote: "Tus datos se guardan cifrados.",
     },
     tourToggle: { pauseText: "Pausar", playText: "Reproducir" },
     architecture: {
-      label: "Por dentro",
+      label: "Cómo está hecha",
       title: "Qué pasa cuando registras un gasto",
       description:
-        "La IA solo lee tu frase. Tú revisas el resultado. Al confirmar, el gasto se guarda primero en el teléfono y se sincroniza con la nube cuando hay conexión.",
+        "Una inteligencia artificial lee la frase y saca los datos del gasto. Tú los revisas y, cuando los guardas, quedan en el teléfono y luego se suben a la nube.",
       nodes: {
         mobileApp: {
           name: "App móvil",
@@ -269,27 +279,28 @@ export const landingContent: Record<Language, LandingContent> = {
           id: "write",
           title: "Escribes",
           dataLabel: "«Tacos 250»",
-          description: "«Tacos 250» sale de la app hacia la API.",
+          description: "La frase sale del teléfono y llega al servidor (API).",
         },
         {
           id: "read",
-          title: "Bedrock la lee",
+          title: "La IA lo lee",
           dataLabel: "Comida · $250.00",
-          description: "Devuelve monto, concepto y categoría.",
+          description:
+            "Amazon Bedrock saca el monto, el concepto y la categoría.",
         },
         {
           id: "review",
           title: "Lo revisas",
           dataLabel: "Se registrará así",
           description:
-            "La app muestra «Se registrará así». Todavía no se guarda nada.",
+            "Ves cómo va a quedar. Hasta aquí no se ha guardado nada.",
         },
         {
           id: "save",
           title: "Lo guardas",
           dataLabel: "Sincronizar",
           description:
-            "Se guarda en el teléfono y se sincroniza con Aurora cuando hay conexión.",
+            "Se guarda en el teléfono y, con internet, también en la base de datos (Aurora).",
         },
       ],
     },
@@ -318,45 +329,53 @@ export const landingContent: Record<Language, LandingContent> = {
         {
           question: "¿Cuándo sale?",
           answer:
-            "Estamos terminando la primera versión. Deja tu correo y te avisamos el día que esté en las tiendas.",
+            "Todavía no tenemos fecha, estamos terminando la primera versión. Si dejas tu correo, te escribimos cuando ya se pueda descargar.",
         },
         {
           question: "¿Necesito internet?",
           answer:
-            "Para escribir el gasto en una frase, sí. Sin conexión lo registras a mano y se sincroniza después.",
+            "Solo si quieres anotar el gasto con una frase. Sin internet lo llenas a mano y se sincroniza después.",
         },
         {
           question: "¿Se conecta a mi banco?",
           answer:
-            "No. Tú registras tus gastos y la app no pide datos bancarios.",
+            "No. Los gastos los anotas tú y la app no te pide datos del banco.",
         },
         {
           question: "¿Es de código abierto?",
           answer:
-            "Sí, con licencia GPLv3. Todo el código es público en GitHub: cualquiera puede revisar cómo funciona y cómo se manejan tus datos.",
+            "Sí, con licencia GPLv3. El código está en GitHub por si quieres ver cómo funciona o qué hacemos con tus datos.",
         },
         {
           question: "¿Qué pasa con mis datos?",
           answer:
-            "Se guardan cifrados en tu cuenta y solo se usan para que la app funcione. Puedes borrar tu cuenta y tus datos desde la app.",
+            "Se guardan cifrados y los usamos solo para que la app funcione. Si quieres, puedes borrar tu cuenta y tus datos desde la app.",
         },
       ],
     },
     waitlist: {
-      title: "Sé de los primeros en usarla.",
+      title: "Te avisamos cuando salga.",
       description:
-        "Deja tu correo y te avisamos cuando Bitacoral esté en App Store y Google Play.",
+        "Déjanos tu correo y te escribimos cuando Bitacoral esté en App Store y Google Play.",
       form: {
         emailLabel: "Correo electrónico",
         emailPlaceholder: "tu@correo.com",
         submitText: "Avísame cuando salga",
         statusMessages: {
-          idle: "",
           sending: "Enviando…",
-          succeeded: "Listo. Te escribimos cuando salga.",
-          failed: "No pudimos guardar tu correo. Inténtalo de nuevo.",
+          failed:
+            "No se pudo guardar tu correo. Revisa tu internet e intenta de nuevo.",
         },
-        privacyNote: "Solo usamos tu correo para avisarte del lanzamiento.",
+        privacyNote:
+          "La app todavía no sale. Tu correo solo lo usamos para avisarte.",
+        confirmation: {
+          title: "Te encuentras en lista de espera",
+          emailLabel: "Tu correo",
+          nextStepLabel: "Te escribimos",
+          nextStep: "Cuando ya se pueda descargar",
+          note: "Antes de eso no te va a llegar nada.",
+          changeEmailText: "Registrar otro correo",
+        },
       },
     },
     footer: {
@@ -369,7 +388,7 @@ export const landingContent: Record<Language, LandingContent> = {
       label: "Main",
       howItWorksText: "How it works",
       projectsText: "Projects",
-      underTheHoodText: "Under the hood",
+      underTheHoodText: "Technology",
       questionsText: "FAQ",
       waitlistText: "Join the waitlist",
     },
@@ -377,33 +396,34 @@ export const landingContent: Record<Language, LandingContent> = {
       titleStart: "Your expenses,",
       titleHighlight: "the way you say them.",
       description:
-        "It's 2:40. You just paid for some tacos. You write “Tacos 250” and already know the money will last until Thursday.",
+        "Bitacoral is an app to keep track of your spending. You type “Tacos 250”, it gets saved, and you see which day your money lasts until.",
       screenAlt:
-        "Bitacoral Home screen: at the current pace, the money lasts until Thursday the 24th.",
+        "Bitacoral Home screen: you have $6,720 left for 7 days. If you keep spending the same, your money runs out on Thursday the 24th.",
       facts: [
-        { value: "1", description: "sentence per expense" },
+        { value: "1", description: "sentence to record an expense" },
         { value: "0", description: "forms to fill in" },
-        { value: "0", description: "bank details to share" },
+        { value: "0", description: "bank details" },
       ],
     },
     answer: {
-      intro: "At your current pace, your money lasts until",
+      intro: "If you keep spending the same, your money lasts until",
       lastCoveredDay: "Thursday 24",
-      payday: "and your payday is the 26th.",
+      payday: "and you get paid on the 26th.",
       explanation:
-        "Bitacoral does not show you charts to figure out. It does the math with what you record and tells you the result: whether you make it to payday, and how much you can spend per day to get there.",
+        "This is what you see when you open the app. It comes from the expenses you write down and the date you get paid. In this example you can spend up to $960 a day to make it to the 26th.",
       amounts: [
-        { name: "Available", value: "$6,720.00" },
-        { name: "Per day, up to", value: "$960" },
+        { name: "You have left", value: "$6,720.00" },
+        { name: "You can spend per day", value: "$960" },
       ],
     },
     flow: {
-      label: "Natural language",
+      label: "How it works",
       steps: [
         {
           id: "write",
           title: "Write",
-          description: "As you would say it.",
+          description:
+            "Type the expense however you like: “Tacos 250 yesterday”.",
           screenAlt:
             "Recording an expense with the phrase “Tacos 250 yesterday” while the app interprets it.",
         },
@@ -411,62 +431,63 @@ export const landingContent: Record<Language, LandingContent> = {
           id: "review",
           title: "Check",
           description:
-            "Review what the app understood and correct it if needed.",
+            "See if the amount, date and category are right. If not, change them.",
           screenAlt:
-            "The app shows “It will be saved as”: $250.00, Tacos, Food, yesterday Dec 18, Personal project.",
+            "The app shows “It will be saved as”: $250, Tacos, Food, yesterday Dec 18, Personal project.",
         },
         {
           id: "save",
           title: "Save",
-          description: "Home updates immediately.",
+          description:
+            "The expense is saved and the day your money lasts until is updated.",
           screenAlt: "Home updated after saving.",
         },
       ],
     },
     projects: {
       label: "Projects and savings",
-      title: "Every expense in its box.",
+      title: "Separate your expenses by project.",
       steps: [
-        "Give each project a budget, or a goal if it's savings.",
-        "Each expense goes into its project when you record it.",
-        "A short warning tells you when something goes over what you planned.",
+        "Make one project for the house, another for a trip and another for gifts.",
+        "You can give it a budget, or a goal if you're saving.",
+        "If you're going over, the app lets you know.",
       ],
       projectsScreenAlt:
         "Projects screen with colored boxes: Personal, Trip to Cancún, House, Gifts and two savings.",
       projectDetailsScreenAlt:
-        "Trip to Cancún detail: $8,900.00 spent; $1,100 left of $10,000.",
+        "Trip to Cancún detail: $8,900 spent; $1,100 left of $10,000.",
     },
     privacy: {
       label: "Privacy and offline use",
-      title: "It works with no signal, and without your bank.",
+      title: "It works offline and doesn't ask for bank details.",
       benefits: [
         {
           id: "offline",
-          title: "Works offline",
+          title: "You can use it offline",
           description:
-            "With no signal you record the expense by hand. It is saved on the phone and syncs when you are back online.",
+            "If there's no signal, you fill in the expense by hand and it's saved on your phone. When you're back online, it syncs.",
         },
         {
           id: "bank",
-          title: "No need to connect your bank",
+          title: "It doesn't connect to your bank",
           description:
-            "You record your expenses. The app never asks for bank details.",
+            "You write down your expenses. The app doesn't ask for your card or account.",
         },
         {
           id: "backup",
-          title: "Back up your data whenever you want",
+          title: "You don't have to create an account",
           description:
-            "Start without an account. When you create one, your expenses are backed up and you get them back on another phone.",
+            "If you create one, your expenses are backed up and they'll be there when you change phones.",
         },
       ],
-      securityNote: "Your data is encrypted and protected.",
+      securityNote: "Your data is stored encrypted.",
     },
     tourToggle: { pauseText: "Pause", playText: "Play" },
     architecture: {
-      label: "Under the hood",
+      label: "How it is built",
       title: "What happens when you record an expense",
       description:
-        "The AI only reads your sentence. You check the result. When you confirm, the expense is saved on the phone first and syncs to the cloud when there is a connection.",
+        "An AI reads the sentence and picks out the details. You check them and, when you save, they stay on your phone and are then uploaded to the cloud.",
       nodes: {
         mobileApp: {
           name: "Mobile app",
@@ -484,27 +505,29 @@ export const landingContent: Record<Language, LandingContent> = {
           id: "write",
           title: "You type",
           dataLabel: "“Tacos 250”",
-          description: "“Tacos 250” goes from the app to the API.",
+          description:
+            "The sentence leaves your phone and reaches the server (API).",
         },
         {
           id: "read",
-          title: "Bedrock reads it",
+          title: "The AI reads it",
           dataLabel: "Food · $250.00",
-          description: "It returns amount, item and category.",
+          description:
+            "Amazon Bedrock picks out the amount, the item and the category.",
         },
         {
           id: "review",
           title: "You check it",
           dataLabel: "It will be saved as",
           description:
-            "The app shows “It will be saved as”. Nothing is saved yet.",
+            "You see how it will look. Nothing has been saved up to here.",
         },
         {
           id: "save",
           title: "You save it",
           dataLabel: "Sync",
           description:
-            "It is saved on the phone and syncs to Aurora when there is a connection.",
+            "It's saved on your phone and, once online, in the database (Aurora) too.",
         },
       ],
     },
@@ -531,47 +554,55 @@ export const landingContent: Record<Language, LandingContent> = {
       title: "Frequently asked questions",
       items: [
         {
-          question: "When does it launch?",
+          question: "When is it coming out?",
           answer:
-            "We are finishing the first version. Leave your email and we will let you know the day it reaches the stores.",
+            "We don't have a date yet, we're finishing the first version. If you leave your email, we'll write to you when you can download it.",
         },
         {
           question: "Do I need internet?",
           answer:
-            "To type the expense as a sentence, yes. Offline you record it by hand and it syncs later.",
+            "Only if you want to add the expense with a sentence. Offline you fill it in by hand and it syncs later.",
         },
         {
           question: "Does it connect to my bank?",
           answer:
-            "No. You record your expenses and the app never asks for bank details.",
+            "No. You write down your expenses and the app doesn't ask for bank details.",
         },
         {
           question: "Is it open source?",
           answer:
-            "Yes, under the GPLv3 license. All the code is public on GitHub: anyone can review how it works and how your data is handled.",
+            "Yes, under the GPLv3 license. The code is on GitHub if you want to see how it works or what we do with your data.",
         },
         {
           question: "What happens to my data?",
           answer:
-            "It is stored encrypted in your account and only used to make the app work. You can delete your account and your data from the app.",
+            "It's stored encrypted and we only use it to make the app work. You can delete your account and your data from the app.",
         },
       ],
     },
     waitlist: {
-      title: "Be among the first to use it.",
+      title: "We'll let you know when it's out.",
       description:
-        "Leave your email and we will let you know when Bitacoral is on the App Store and Google Play.",
+        "Leave us your email and we'll write to you when Bitacoral is on the App Store and Google Play.",
       form: {
         emailLabel: "Email",
         emailPlaceholder: "you@email.com",
         submitText: "Notify me",
         statusMessages: {
-          idle: "",
           sending: "Sending…",
-          succeeded: "Done. We will email you at launch.",
-          failed: "We could not save your email. Please try again.",
+          failed:
+            "Your email couldn't be saved. Check your internet and try again.",
         },
-        privacyNote: "We only use your email to tell you about the launch.",
+        privacyNote:
+          "The app isn't out yet. We only use your email to let you know.",
+        confirmation: {
+          title: "You're on the waitlist",
+          emailLabel: "Your email",
+          nextStepLabel: "We'll write to you",
+          nextStep: "When you can download it",
+          note: "You won't get anything before that.",
+          changeEmailText: "Add another email",
+        },
       },
     },
     footer: {

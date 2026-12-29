@@ -1,0 +1,197 @@
+/* Sending an email: the form folds into the sheet of the logo, the $ is
+   written on it and the sheet opens as the confirmation card. */
+
+.waitlist-form {
+  --logo-size: 96px;
+  --sheet-width: 41px;
+  --sheet-height: 58px;
+  --sheet-tilt: -14deg;
+  --form-height: 122px;
+  --removed-text-height: 32px;
+  --folded-sheet: inset(
+    calc(50% - var(--sheet-height) / 2) calc(50% - var(--sheet-width) / 2) round
+      5px
+  );
+
+  @media (width >= 40rem) {
+    --form-height: 64px;
+    --removed-text-height: 12px;
+  }
+}
+
+/* 1. The form folds. These are transitions, so it opens again if it fails. */
+
+.folding-form {
+  clip-path: inset(-8px round 2.5rem);
+  transition:
+    clip-path 450ms var(--ease-travel),
+    rotate 450ms var(--ease-travel),
+    opacity 100ms;
+}
+
+.folding-form > * {
+  transition: opacity 200ms;
+}
+
+[data-sending] > .folding-form {
+  clip-path: var(--folded-sheet);
+  rotate: var(--sheet-tilt);
+  opacity: 0;
+  transition-delay: 0ms, 0ms, 430ms;
+}
+
+[data-sending] > .folding-form > * {
+  opacity: 0;
+}
+
+/* 2. The logo takes its place. */
+
+.sheet-logo {
+  position: absolute;
+  top: calc(var(--form-height) / 2);
+  left: 50%;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.sheet-logo-writing {
+  animation: waitlist-appear 80ms linear 400ms backwards;
+}
+
+.sheet-logo-leaving {
+  opacity: 0;
+  animation: waitlist-disappear 220ms ease-in;
+}
+
+/* 3. The sheet opens and its lines are written from top to bottom. */
+
+.confirmation-space {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: make-space 750ms var(--ease-travel);
+}
+
+.confirmation-sheet {
+  min-height: var(--form-height);
+  overflow: hidden;
+  animation: open-sheet 750ms var(--ease-travel);
+}
+
+.confirmation-badge {
+  animation: waitlist-appear 300ms ease-out 550ms backwards;
+}
+
+.confirmation-check {
+  animation: write-from-left 350ms ease-out 750ms backwards;
+}
+
+.confirmation-line {
+  animation: write-from-left 550ms var(--ease-decelerate) backwards;
+  animation-delay: calc(600ms + var(--line-index) * 110ms);
+}
+
+.confirmation-action {
+  transition: opacity 180ms;
+  animation: waitlist-appear 400ms ease-out 1100ms backwards;
+}
+
+.confirmation-action:disabled {
+  opacity: 0;
+}
+
+/* 4. To add another email, the card folds back into the sheet and the sheet
+   opens as an empty form. */
+
+[data-closing] {
+  .confirmation-space {
+    animation: remove-space 600ms var(--ease-travel) forwards;
+  }
+
+  .confirmation-sheet {
+    animation: fold-sheet 600ms var(--ease-travel) forwards;
+  }
+
+  .confirmation-sheet > * {
+    opacity: 0;
+    transition: opacity 180ms;
+  }
+
+  .sheet-logo {
+    opacity: 1;
+    animation: waitlist-appear 170ms ease-out 450ms backwards;
+  }
+}
+
+[data-reopened] {
+  > .folding-form {
+    animation: open-form 550ms var(--ease-travel);
+  }
+
+  > .folding-form > * {
+    animation: waitlist-appear 300ms ease-out 330ms backwards;
+  }
+}
+
+@keyframes remove-space {
+  to {
+    grid-template-rows: 0fr;
+    margin-bottom: var(--removed-text-height);
+  }
+}
+
+@keyframes fold-sheet {
+  from {
+    clip-path: inset(0 round 1.5rem);
+  }
+  to {
+    clip-path: var(--folded-sheet);
+    rotate: var(--sheet-tilt);
+  }
+}
+
+@keyframes open-form {
+  from {
+    clip-path: var(--folded-sheet);
+    rotate: var(--sheet-tilt);
+  }
+}
+
+@keyframes make-space {
+  from {
+    grid-template-rows: 0fr;
+    margin-bottom: var(--removed-text-height);
+  }
+}
+
+@keyframes open-sheet {
+  from {
+    clip-path: var(--folded-sheet);
+    rotate: var(--sheet-tilt);
+  }
+  to {
+    clip-path: inset(0 round 1.5rem);
+  }
+}
+
+@keyframes write-from-left {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes waitlist-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes waitlist-disappear {
+  from {
+    opacity: 1;
+  }
+}
