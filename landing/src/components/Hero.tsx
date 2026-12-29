@@ -26,7 +26,7 @@ function Hero({
     <section className="hero-background overflow-hidden rounded-4xl bg-brand px-6 pt-6 text-white">
       {navigation}
       <div className="opening-copy language-change-text mx-auto max-w-203 py-14 text-center">
-        <h1 className="text-5xl font-extrabold tracking-tight text-balance md:text-[5.25rem] md:leading-[1.02]">
+        <h1 className="text-5xl font-extrabold tracking-tight md:text-[5.25rem] md:leading-[1.02]">
           {content.titleStart}{" "}
           <span className="text-brand-subtle">{content.titleHighlight}</span>
         </h1>
