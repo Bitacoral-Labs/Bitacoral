@@ -173,7 +173,7 @@ export const landingContent: Record<Language, LandingContent> = {
       description:
         "Bitacoral es una app para llevar tus gastos. Escribes «Tacos 250», se guarda y ves hasta qué día te alcanza el dinero.",
       screenAlt:
-        "Pantalla de Inicio de Bitacoral: al ritmo actual, el dinero alcanza hasta el jueves 24.",
+        "Pantalla de Inicio de Bitacoral: te quedan $6,720 para 7 días. Si sigues gastando igual, el dinero se te acaba el jueves 24.",
       facts: [
         { value: "1", description: "frase para anotar un gasto" },
         { value: "0", description: "formularios que llenar" },
@@ -207,7 +207,7 @@ export const landingContent: Record<Language, LandingContent> = {
           description:
             "Ves si el monto, la fecha y la categoría están bien. Si no, los cambias.",
           screenAlt:
-            "La app muestra «Se registrará así»: $250.00, Tacos, Comida, ayer 18 dic, proyecto Personal.",
+            "La app muestra «Se registrará así»: $250, Tacos, Comida, ayer 18 dic, proyecto Personal.",
         },
         {
           id: "save",
@@ -229,7 +229,7 @@ export const landingContent: Record<Language, LandingContent> = {
       projectsScreenAlt:
         "Pantalla Proyectos con cajas de color: Personal, Viaje a Cancún, Casa, Regalos y dos ahorros.",
       projectDetailsScreenAlt:
-        "Detalle del Viaje a Cancún: $8,900.00 gastados; quedan $1,100 de $10,000.",
+        "Detalle del Viaje a Cancún: $8,900 gastados; quedan $1,100 de $10,000.",
     },
     privacy: {
       label: "Privacidad y uso sin internet",
@@ -398,7 +398,7 @@ export const landingContent: Record<Language, LandingContent> = {
       description:
         "Bitacoral is an app to keep track of your spending. You type “Tacos 250”, it gets saved, and you see which day your money lasts until.",
       screenAlt:
-        "Bitacoral Home screen: at the current pace, the money lasts until Thursday the 24th.",
+        "Bitacoral Home screen: you have $6,720 left for 7 days. If you keep spending the same, your money runs out on Thursday the 24th.",
       facts: [
         { value: "1", description: "sentence to record an expense" },
         { value: "0", description: "forms to fill in" },
@@ -433,7 +433,7 @@ export const landingContent: Record<Language, LandingContent> = {
           description:
             "See if the amount, date and category are right. If not, change them.",
           screenAlt:
-            "The app shows “It will be saved as”: $250.00, Tacos, Food, yesterday Dec 18, Personal project.",
+            "The app shows “It will be saved as”: $250, Tacos, Food, yesterday Dec 18, Personal project.",
         },
         {
           id: "save",
@@ -455,7 +455,7 @@ export const landingContent: Record<Language, LandingContent> = {
       projectsScreenAlt:
         "Projects screen with colored boxes: Personal, Trip to Cancún, House, Gifts and two savings.",
       projectDetailsScreenAlt:
-        "Trip to Cancún detail: $8,900.00 spent; $1,100 left of $10,000.",
+        "Trip to Cancún detail: $8,900 spent; $1,100 left of $10,000.",
     },
     privacy: {
       label: "Privacy and offline use",
