@@ -1,0 +1,54 @@
+name: Waitlist checks
+
+on:
+  pull_request:
+    paths:
+      - "waitlist/**"
+      - ".github/workflows/waitlist-checks.yml"
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: waitlist
+    services:
+      database:
+        image: postgres:16
+        env:
+          POSTGRES_USER: waitlist
+          POSTGRES_PASSWORD: waitlist
+          POSTGRES_DB: waitlist
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U waitlist"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2\
+
+        with:
+          version: "0.14.0"
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Check format
+        run: uv run ruff format --check .
+
+      - name: Check types
+        run: uv run mypy .
+
+      - name: Test
+        run: uv run pytest
