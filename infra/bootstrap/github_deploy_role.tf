@@ -61,10 +61,28 @@ data "aws_iam_policy_document" "github_deploy_permissions" {
   }
 
   statement {
+    sid = "PublishWaitlistImages"
+    actions = [
+      "ecr:BatchCheckLayerAvailability",
+      "ecr:BatchGetImage",
+      "ecr:CompleteLayerUpload",
+      "ecr:DescribeImages",
+      "ecr:DescribeRepositories",
+      "ecr:GetDownloadUrlForLayer",
+      "ecr:InitiateLayerUpload",
+      "ecr:ListTagsForResource",
+      "ecr:PutImage",
+      "ecr:UploadLayerPart",
+    ]
+    resources = [aws_ecr_repository.waitlist.arn]
+  }
+
+  statement {
     sid     = "ManageLambdaFunction"
     actions = ["lambda:*"]
     resources = [
       "arn:aws:lambda:${local.aws_region}:${local.account_id}:function:lanalog-*",
+      "arn:aws:lambda:${local.aws_region}:${local.account_id}:function:bitacoral-waitlist",
     ]
   }
 
@@ -83,6 +101,7 @@ data "aws_iam_policy_document" "github_deploy_permissions" {
     actions = ["logs:*"]
     resources = [
       "arn:aws:logs:${local.aws_region}:${local.account_id}:log-group:/aws/lambda/lanalog-*",
+      "arn:aws:logs:${local.aws_region}:${local.account_id}:log-group:/aws/lambda/bitacoral-waitlist*",
     ]
   }
 
@@ -99,14 +118,16 @@ data "aws_iam_policy_document" "github_deploy_permissions" {
     actions = ["iam:Get*", "iam:List*"]
     resources = [
       "arn:aws:iam::${local.account_id}:role/lanalog-*",
+      aws_iam_role.waitlist_lambda.arn,
     ]
   }
 
   statement {
-    sid     = "PassApiRoleToLambda"
+    sid     = "PassRolesToLambda"
     actions = ["iam:PassRole"]
     resources = [
       "arn:aws:iam::${local.account_id}:role/lanalog-api-*",
+      aws_iam_role.waitlist_lambda.arn,
     ]
 
     condition {
