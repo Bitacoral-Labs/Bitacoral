@@ -21,7 +21,7 @@ class SqlAlchemyWaitlistRepository:
                 language=entry.language,
                 registered_at_utc=entry.registered_at_utc,
             )
-            .on_conflict_do_nothing(index_elements=[WaitlistEntryModel.email_address])
+            .on_conflict_do_nothing()
         )
 
         def insert_entry() -> None:

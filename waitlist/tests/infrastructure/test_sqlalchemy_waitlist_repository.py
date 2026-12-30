@@ -5,7 +5,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from psycopg.errors import SerializationFailure
-from sqlalchemy import create_engine, event, select
+from sqlalchemy import create_engine, event, select, text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -42,6 +42,22 @@ def session_factory(monkeypatch: pytest.MonkeyPatch) -> Iterator[sessionmaker[Se
 def repository(session_factory: sessionmaker[Session]) -> SqlAlchemyWaitlistRepository:
     """Create the repository connected to the local database."""
     return SqlAlchemyWaitlistRepository(session_factory)
+
+
+@pytest.fixture
+def insert_only_session_factory(
+    session_factory: sessionmaker[Session],
+) -> Iterator[sessionmaker[Session]]:
+    """Connect as a user that can only add rows, like the Lambda function in AWS."""
+    with session_factory.begin() as session:
+        session.execute(text("CREATE ROLE insert_only"))
+        session.execute(text("GRANT INSERT ON waitlist_entries TO insert_only"))
+    engine = create_engine(LOCAL_DATABASE_URL, connect_args={"options": "-c role=insert_only"})
+    yield sessionmaker(engine)
+    engine.dispose()
+    with session_factory.begin() as session:
+        session.execute(text("DROP OWNED BY insert_only"))
+        session.execute(text("DROP ROLE insert_only"))
 
 
 def read_stored_rows(
@@ -118,3 +134,17 @@ def test_delete_removes_the_email_after_a_conflict(
 
     assert repository.delete(ANA) is True
     assert read_stored_rows(session_factory) == []
+
+
+def test_add_if_absent_works_without_permission_to_read(
+    session_factory: sessionmaker[Session],
+    insert_only_session_factory: sessionmaker[Session],
+) -> None:
+    """Test that adding an email, even a repeated one, does not need to read the list."""
+    repository = SqlAlchemyWaitlistRepository(insert_only_session_factory)
+    entry = WaitlistEntry(ANA, Language.SPANISH, FIRST_DATE_UTC)
+
+    repository.add_if_absent(entry)
+    repository.add_if_absent(entry)
+
+    assert read_stored_rows(session_factory) == [("ana@example.com", "es", FIRST_DATE_UTC)]
