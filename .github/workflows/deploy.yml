@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "api/**"
+      - "waitlist/**"
       - "infra/**"
       - "!infra/bootstrap/**"
       - ".github/workflows/deploy.yml"
@@ -28,6 +29,7 @@ jobs:
     env:
       AWS_REGION: us-east-2
       ECR_REPOSITORY_NAME: lanalog-api
+      WAITLIST_REPOSITORY_NAME: bitacoral-waitlist
 
     steps:
       - name: Check out repository
@@ -63,8 +65,17 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Check whether the waitlist image already exists
+        id: existing_waitlist_image
+        run: |
+          if aws ecr describe-images --repository-name "$WAITLIST_REPOSITORY_NAME" \
+               --image-ids imageTag="${{ steps.image.outputs.tag }}" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Log in to Amazon ECR
-        if: steps.existing_image.outputs.exists == 'false'
         run: |
           aws ecr get-login-password \
             | docker login --username AWS --password-stdin "${{ steps.image.outputs.registry }}"
@@ -81,6 +92,18 @@ jobs:
             --push \
             .
 
+      - name: Build and push the waitlist image
+        if: steps.existing_waitlist_image.outputs.exists == 'false'
+        working-directory: waitlist
+        run: |
+          docker buildx build \
+            --platform linux/arm64 \
+            --provenance=false \
+            --sbom=false \
+            --tag "${{ steps.image.outputs.registry }}/${WAITLIST_REPOSITORY_NAME}:${{ steps.image.outputs.tag }}" \
+            --push \
+            .
+
       - name: Initialize OpenTofu
         working-directory: infra
         run: tofu init -input=false
@@ -90,6 +113,7 @@ jobs:
         run: >
           tofu plan -input=false -lock-timeout=60s
           -var="api_image_tag=${{ steps.image.outputs.tag }}"
+          -var="waitlist_image_tag=${{ steps.image.outputs.tag }}"
           -out=deploy.tfplan
 
       - name: Apply
@@ -105,3 +129,17 @@ jobs:
           curl --fail --silent --show-error \
             --retry 5 --retry-delay 3 --retry-all-errors \
             --max-time 15 "$health_url"
+
+      #? An empty request must answer 422: the service works, and nothing is stored
+      - name: Smoke test the waitlist endpoint
+        working-directory: infra
+        run: |
+          waitlist_url="$(tofu output -raw api_base_url)waitlist"
+          for attempt in 1 2 3 4 5; do
+            status=$(curl --silent --show-error --max-time 15 --output /dev/null \
+              --write-out '%{http_code}' --json '{}' "$waitlist_url" || true)
+            echo "Attempt ${attempt}: status ${status}"
+            if [ "$status" = "422" ]; then exit 0; fi
+            sleep 3
+          done
+          exit 1
