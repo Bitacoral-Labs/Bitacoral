@@ -33,4 +33,5 @@ ENV PATH="/app/.venv/bin:$PATH" \
     AWS_LWA_READINESS_CHECK_PATH=/health
 USER appuser:appgroup
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+#? The access log is off because it stores the IP address of each visitor. Errors are still logged.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
