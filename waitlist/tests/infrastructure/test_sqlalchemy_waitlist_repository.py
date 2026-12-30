@@ -2,6 +2,8 @@ from collections.abc import Iterator
 from datetime import UTC, datetime
 
 import pytest
+from alembic import command
+from alembic.config import Config
 from psycopg.errors import SerializationFailure
 from sqlalchemy import create_engine, event, select
 from sqlalchemy.exc import DBAPIError
@@ -13,7 +15,7 @@ from app.domain.waitlist_entry import WaitlistEntry
 from app.infrastructure.sqlalchemy_waitlist_repository import (
     SqlAlchemyWaitlistRepository,
 )
-from app.infrastructure.waitlist_entry_model import Base, WaitlistEntryModel
+from app.infrastructure.waitlist_entry_model import WaitlistEntryModel
 
 LOCAL_DATABASE_URL = "postgresql+psycopg://waitlist:waitlist@127.0.0.1:5433/waitlist"
 
@@ -24,14 +26,16 @@ SECOND_DATE_UTC = datetime(2027, 1, 16, 9, 0, tzinfo=UTC)
 
 
 @pytest.fixture
-def session_factory() -> Iterator[sessionmaker[Session]]:
+def session_factory(monkeypatch: pytest.MonkeyPatch) -> Iterator[sessionmaker[Session]]:
     """Create an empty table in the local database and remove it after the test."""
+    monkeypatch.setenv("DATABASE_URL", LOCAL_DATABASE_URL)
+    alembic_config = Config("alembic.ini")
+    command.downgrade(alembic_config, "base")
+    command.upgrade(alembic_config, "head")
     engine = create_engine(LOCAL_DATABASE_URL, connect_args={"connect_timeout": 3})
-    Base.metadata.drop_all(engine)
-    Base.metadata.create_all(engine)
     yield sessionmaker(engine)
-    Base.metadata.drop_all(engine)
     engine.dispose()
+    command.downgrade(alembic_config, "base")
 
 
 @pytest.fixture

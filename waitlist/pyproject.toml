@@ -13,24 +13,18 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = [
-    "mypy>=2.5.0",
-    "pytest>=9.2.0",
-    "ruff>=0.17.8",
-]
+dev = ["alembic>=1.20.1", "mypy>=2.5.0", "pytest>=9.2.0", "ruff>=0.17.8"]
 
 [tool.ruff]
 line-length = 100
 
 [tool.ruff.lint]
 select = ["ALL"]
-ignore = ["D",
-"COM812",
-"CPY001",
-"TC"]
+ignore = ["D", "COM812", "CPY001", "TC"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
+"migrations/**" = ["INP001"]
 
 [tool.mypy]
 strict = true
