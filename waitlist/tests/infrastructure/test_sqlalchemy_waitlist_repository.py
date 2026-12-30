@@ -2,7 +2,9 @@ from collections.abc import Iterator
 from datetime import UTC, datetime
 
 import pytest
-from sqlalchemy import create_engine, select
+from psycopg.errors import SerializationFailure
+from sqlalchemy import create_engine, event, select
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.domain.email_address import EmailAddress
@@ -85,3 +87,30 @@ def test_delete_returns_false_when_the_email_is_not_registered(
 ) -> None:
     """Test that deleting an unknown email reports that nothing was deleted."""
     assert repository.delete(ANA) is False
+
+
+def raise_conflict(*_: object) -> None:
+    """Simulate that another transaction changed the same data first."""
+    raise DBAPIError(statement=None, params=None, orig=SerializationFailure())
+
+
+def test_add_if_absent_stores_the_entry_after_a_conflict(
+    repository: SqlAlchemyWaitlistRepository, session_factory: sessionmaker[Session]
+) -> None:
+    """Test that a conflict does not lose the email."""
+    event.listen(session_factory.kw["bind"], "before_cursor_execute", raise_conflict, once=True)
+
+    repository.add_if_absent(WaitlistEntry(ANA, Language.SPANISH, FIRST_DATE_UTC))
+
+    assert read_stored_rows(session_factory) == [("ana@example.com", "es", FIRST_DATE_UTC)]
+
+
+def test_delete_removes_the_email_after_a_conflict(
+    repository: SqlAlchemyWaitlistRepository, session_factory: sessionmaker[Session]
+) -> None:
+    """Test that a conflict does not prevent deleting an email."""
+    repository.add_if_absent(WaitlistEntry(ANA, Language.SPANISH, FIRST_DATE_UTC))
+    event.listen(session_factory.kw["bind"], "before_cursor_execute", raise_conflict, once=True)
+
+    assert repository.delete(ANA) is True
+    assert read_stored_rows(session_factory) == []
