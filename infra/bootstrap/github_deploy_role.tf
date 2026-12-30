@@ -69,6 +69,7 @@ data "aws_iam_policy_document" "github_deploy_permissions" {
       "ecr:DescribeImages",
       "ecr:DescribeRepositories",
       "ecr:GetDownloadUrlForLayer",
+      "ecr:GetRepositoryPolicy",
       "ecr:InitiateLayerUpload",
       "ecr:ListTagsForResource",
       "ecr:PutImage",

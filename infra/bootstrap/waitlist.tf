@@ -43,6 +43,30 @@ resource "aws_ecr_lifecycle_policy" "waitlist" {
   })
 }
 
+#? Only the waitlist Lambda function can read the images
+data "aws_iam_policy_document" "waitlist_repository" {
+  statement {
+    sid     = "ReadImageFromLambda"
+    actions = ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["lambda.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringLike"
+      variable = "aws:SourceArn"
+      values   = ["arn:aws:lambda:${local.aws_region}:${local.account_id}:function:bitacoral-waitlist*"]
+    }
+  }
+}
+
+resource "aws_ecr_repository_policy" "waitlist" {
+  repository = aws_ecr_repository.waitlist.name
+  policy     = data.aws_iam_policy_document.waitlist_repository.json
+}
+
 #? Only the Lambda service can use the role of the waitlist service
 data "aws_iam_policy_document" "waitlist_lambda_assume_role" {
   statement {
@@ -67,12 +91,6 @@ data "aws_iam_policy_document" "waitlist_lambda_permissions" {
     sid       = "ConnectToDatabase"
     actions   = ["dsql:DbConnect"]
     resources = [aws_dsql_cluster.waitlist.arn]
-  }
-
-  statement {
-    sid       = "ReadImage"
-    actions   = ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"]
-    resources = [aws_ecr_repository.waitlist.arn]
   }
 
   statement {
