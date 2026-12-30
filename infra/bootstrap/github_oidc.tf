@@ -67,6 +67,7 @@ data "aws_iam_policy_document" "github_plan_permissions" {
     actions = ["ecr:Describe*", "ecr:Get*", "ecr:List*"]
     resources = [
       "arn:aws:ecr:${local.aws_region}:${local.account_id}:repository/lanalog-*",
+      aws_ecr_repository.waitlist.arn,
     ]
   }
 
@@ -75,6 +76,7 @@ data "aws_iam_policy_document" "github_plan_permissions" {
     actions = ["lambda:Get*", "lambda:List*"]
     resources = [
       "arn:aws:lambda:${local.aws_region}:${local.account_id}:function:lanalog-*",
+      "arn:aws:lambda:${local.aws_region}:${local.account_id}:function:bitacoral-waitlist",
     ]
   }
 
@@ -93,6 +95,7 @@ data "aws_iam_policy_document" "github_plan_permissions" {
     actions = ["iam:Get*", "iam:List*"]
     resources = [
       "arn:aws:iam::${local.account_id}:role/lanalog-*",
+      aws_iam_role.waitlist_lambda.arn,
     ]
   }
 

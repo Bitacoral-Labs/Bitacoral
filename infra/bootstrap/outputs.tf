@@ -18,3 +18,15 @@ output "github_deploy_role_arn" {
   value       = aws_iam_role.github_deploy.arn
 
 }
+
+#? Address of the waitlist database, needed to run the migrations and to configure the Lambda function
+output "waitlist_database_host" {
+  description = "Host of the waitlist database"
+  value       = "${aws_dsql_cluster.waitlist.identifier}.dsql.${local.aws_region}.on.aws"
+}
+
+#? Role that receives permission to use the database
+output "waitlist_lambda_role_arn" {
+  description = "Role that the waitlist Lambda function uses"
+  value       = aws_iam_role.waitlist_lambda.arn
+}
