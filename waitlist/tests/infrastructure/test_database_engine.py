@@ -5,6 +5,7 @@ from sqlalchemy.exc import ProgrammingError
 from app.infrastructure.database_engine import create_database_engine
 
 LOCAL_DATABASE_URL = "postgresql+psycopg://waitlist:waitlist@127.0.0.1:5433/waitlist"
+DSQL_DATABASE_URL = "auroradsql+psycopg://waitlist@example.dsql.us-east-2.on.aws/postgres"
 
 
 def test_database_errors_do_not_show_emails() -> None:
@@ -17,3 +18,9 @@ def test_database_errors_do_not_show_emails() -> None:
         connection.execute(query, {"email_address": "ana@example.com"})
 
     assert "ana@example.com" not in str(error.value)
+
+
+def test_dsql_address_without_a_host_is_rejected() -> None:
+    """Test that an incomplete Aurora DSQL address fails with a clear message."""
+    with pytest.raises(ValueError, match="needs a user and a host"):
+        create_database_engine("auroradsql+psycopg:///postgres")
