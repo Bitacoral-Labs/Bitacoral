@@ -67,11 +67,17 @@ jobs:
       - name: Validate
         run: tofu validate
 
-      - name: Read the deployed API image tag
+      - name: Read the deployed image tags
         id: deployed_image
         run: |
           image_uri=$(aws lambda get-function --function-name lanalog-api --query 'Code.ImageUri' --output text)
           echo "api_image_tag=${image_uri##*:}" >> "$GITHUB_OUTPUT"
+          #? The waitlist function does not exist until its first deployment
+          waitlist_image_uri=$(aws lambda get-function --function-name bitacoral-waitlist --query 'Code.ImageUri' --output text || echo "not-deployed")
+          echo "waitlist_image_tag=${waitlist_image_uri##*:}" >> "$GITHUB_OUTPUT"
 
       - name: Plan
-        run: tofu plan -input=false -lock-timeout=60s -var="api_image_tag=${{ steps.deployed_image.outputs.api_image_tag }}"
+        run: >
+          tofu plan -input=false -lock-timeout=60s
+          -var="api_image_tag=${{ steps.deployed_image.outputs.api_image_tag }}"
+          -var="waitlist_image_tag=${{ steps.deployed_image.outputs.waitlist_image_tag }}"
