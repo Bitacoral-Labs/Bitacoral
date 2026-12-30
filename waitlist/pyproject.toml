@@ -3,6 +3,9 @@ name = "bitacoral-waitlist"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "aurora-dsql-python-connector[psycopg]>=0.2.7",
+    "aurora-dsql-sqlalchemy>=1.3.0",
+    "certifi>=2026.11.20",
     "email-validator>=2.4.0",
     "fastapi[standard]>=0.170.1",
     "psycopg[binary]>=3.3.11",
@@ -32,6 +35,10 @@ ignore = ["D",
 [tool.mypy]
 strict = true
 implicit_reexport = true
+
+[[tool.mypy.overrides]]
+module = ["aurora_dsql_sqlalchemy.*"]
+ignore_missing_imports = true
 
 [tool.pytest]
 testpaths = ["tests"]
